@@ -1,0 +1,2 @@
+{16,17,30,40} P
+  half [8,15,17,20], least odd number 17; 407 halves, 184395 positions, 15039 P

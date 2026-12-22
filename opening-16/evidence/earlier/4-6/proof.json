@@ -1,0 +1,5 @@
+{"position": "{4,6}", "outcome": "P", "layers_to": 17, "halves": 2, "states": 17, "p_states": 5,
+ "proof": [
+  {"position": [4,6], "outcome": "P", "by": "every move N"},
+  {"position": [2], "outcome": "N", "by": "3"}
+ ]}

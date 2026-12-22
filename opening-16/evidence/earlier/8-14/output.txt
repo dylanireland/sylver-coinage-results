@@ -1,0 +1,12 @@
+{8,14} P (odd numbers to 33)
+  half [4,7], largest gap 17, 9 gaps, symmetric; 17 halves, 2069 positions, 253 P
+  no odd move wins
+  2 [2] N by 3
+  4 [4,14] N by 6 (even)
+  6 [6,8] N by 4 (even)
+  10 [8,10,14] N by 19
+  12 [8,12,14] N by 10 (even)
+  18 [8,14,18] N by 25
+  20 [8,14,20] N by 9
+  26 [8,14,26] N by 17
+  34 [8,14,34] N by 27

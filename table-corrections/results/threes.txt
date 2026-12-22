@@ -1,0 +1,204 @@
+# {6,9}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 6 9 3 2
+{6,9,3,2} is P: none of the 0 gaps other than 1 wins
+# {12,15,18}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 12 15 18 2 3
+{12,15,18,2,3} is P: none of the 0 gaps other than 1 wins
+$ ./solve 12 15 18 3 2
+{12,15,18,3,2} is P: none of the 0 gaps other than 1 wins
+# 6 loses to 9, which leaves {6,9}
+$ ./solve 12 15 18 7 9
+{12,15,18,7,9} is P: none of the 11 gaps other than 1 wins
+# 9 loses to 6, which leaves {6,9}
+$ ./solve 12 15 18 21 4
+{12,15,18,21,4} is P: none of the 11 gaps other than 1 wins
+# {12,18,21}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 12 18 21 2 3
+{12,18,21,2,3} is P: none of the 0 gaps other than 1 wins
+$ ./solve 12 18 21 3 2
+{12,18,21,3,2} is P: none of the 0 gaps other than 1 wins
+$ ./solve 12 18 21 5 13
+{12,18,21,5,13} is P: none of the 11 gaps other than 1 wins
+# 6 loses to 9, which leaves {6,9}
+# 9 loses to 6, which leaves {6,9}
+$ ./solve 12 18 21 15 4
+{12,18,21,15,4} is P: none of the 11 gaps other than 1 wins
+$ ./solve 12 18 21 27 22
+{12,18,21,27,22} is P: none of the 32 gaps other than 1 wins
+# {18,24,27,30,33}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 18 24 27 30 33 2 3
+{18,24,27,30,33,2,3} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 27 30 33 3 2
+{18,24,27,30,33,3,2} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 27 30 33 4 17
+{18,24,27,30,33,4,17} is P: none of the 13 gaps other than 1 wins
+$ ./solve 18 24 27 30 33 5 13
+{18,24,27,30,33,5,13} is P: none of the 15 gaps other than 1 wins
+# 6 loses to 9, which leaves {6,9}
+$ ./solve 18 24 27 30 33 7 9
+{18,24,27,30,33,7,9} is P: none of the 17 gaps other than 1 wins
+# 9 loses to 6, which leaves {6,9}
+# 12 loses to 15, which leaves {12,15,18}
+$ ./solve 18 24 27 30 33 13 5
+{18,24,27,30,33,13,5} is P: none of the 15 gaps other than 1 wins
+# 15 loses to 12, which leaves {12,15,18}
+$ ./solve 18 24 27 30 33 21 5
+{18,24,27,30,33,21,5} is P: none of the 15 gaps other than 1 wins
+$ ./solve 18 24 27 30 33 39 14
+{18,24,27,30,33,39,14} is P: none of the 30 gaps other than 1 wins
+# {18,24,27}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 18 24 27 2 3
+{18,24,27,2,3} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 27 3 2
+{18,24,27,3,2} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 27 4 17
+{18,24,27,4,17} is P: none of the 13 gaps other than 1 wins
+$ ./solve 18 24 27 5 13
+{18,24,27,5,13} is P: none of the 15 gaps other than 1 wins
+# 6 loses to 9, which leaves {6,9}
+$ ./solve 18 24 27 7 9
+{18,24,27,7,9} is P: none of the 17 gaps other than 1 wins
+# 9 loses to 6, which leaves {6,9}
+$ ./solve 18 24 27 10 17
+{18,24,27,10,17} is P: none of the 27 gaps other than 1 wins
+$ ./solve 18 24 27 11 17
+{18,24,27,11,17} is P: none of the 25 gaps other than 1 wins
+# 12 loses to 15, which leaves {12,15,18}
+$ ./solve 18 24 27 13 5
+{18,24,27,13,5} is P: none of the 15 gaps other than 1 wins
+# 15 loses to 12, which leaves {12,15,18}
+$ ./solve 18 24 27 19 14
+{18,24,27,19,14} is P: none of the 32 gaps other than 1 wins
+$ ./solve 18 24 27 21 5
+{18,24,27,21,5} is P: none of the 15 gaps other than 1 wins
+# 30 loses to 33, which leaves {18,24,27,30,33}
+# 33 loses to 30, which leaves {18,24,27,30,33}
+$ ./solve 18 24 27 39 29
+{18,24,27,39,29} is P: none of the 51 gaps other than 1 wins
+$ ./solve 18 24 27 57 25
+{18,24,27,57,25} is P: none of the 50 gaps other than 1 wins
+# {18,24,30,33,39}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 18 24 30 33 39 2 3
+{18,24,30,33,39,2,3} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 30 33 39 3 2
+{18,24,30,33,39,3,2} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 30 33 39 4 14
+{18,24,30,33,39,4,14} is P: none of the 19 gaps other than 1 wins
+$ ./solve 18 24 30 33 39 5 14
+{18,24,30,33,39,5,14} is P: none of the 17 gaps other than 1 wins
+# 6 loses to 9, which leaves {6,9}
+$ ./solve 18 24 30 33 39 7 9
+{18,24,30,33,39,7,9} is P: none of the 17 gaps other than 1 wins
+# 9 loses to 6, which leaves {6,9}
+# 12 loses to 15, which leaves {12,15,18}
+# 15 loses to 12, which leaves {12,15,18}
+# 21 loses to 12, which leaves {12,18,21}
+$ ./solve 18 24 30 33 39 27 14
+{18,24,30,33,39,27,14} is P: none of the 30 gaps other than 1 wins
+$ ./solve 18 24 30 33 39 45 28
+{18,24,30,33,39,45,28} is P: none of the 47 gaps other than 1 wins
+# {18,24,30,45,51}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 18 24 30 45 51 2 3
+{18,24,30,45,51,2,3} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 30 45 51 3 2
+{18,24,30,45,51,3,2} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 30 45 51 4 10
+{18,24,30,45,51,4,10} is P: none of the 24 gaps other than 1 wins
+$ ./solve 18 24 30 45 51 5 14
+{18,24,30,45,51,5,14} is P: none of the 17 gaps other than 1 wins
+# 6 loses to 9, which leaves {6,9}
+$ ./solve 18 24 30 45 51 7 9
+{18,24,30,45,51,7,9} is P: none of the 17 gaps other than 1 wins
+# 9 loses to 6, which leaves {6,9}
+$ ./solve 18 24 30 45 51 11 43
+{18,24,30,45,51,11,43} is P: none of the 31 gaps other than 1 wins
+# 12 loses to 15, which leaves {12,15,18}
+$ ./solve 18 24 30 45 51 13 34
+{18,24,30,45,51,13,34} is P: none of the 33 gaps other than 1 wins
+# 15 loses to 12, which leaves {12,15,18}
+$ ./solve 18 24 30 45 51 19 8
+{18,24,30,45,51,19,8} is P: none of the 26 gaps other than 1 wins
+# 21 loses to 12, which leaves {12,18,21}
+# 27 loses to 33, which leaves {18,24,27,30,33}
+# 33 loses to 27, which leaves {18,24,27,30,33}
+$ ./solve 18 24 30 45 51 39 4
+{18,24,30,45,51,39,4} is P: none of the 23 gaps other than 1 wins
+$ ./solve 18 24 30 45 51 57 20
+{18,24,30,45,51,57,20} is P: none of the 45 gaps other than 1 wins
+# {18,24,33}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 18 24 33 2 3
+{18,24,33,2,3} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 33 3 2
+{18,24,33,3,2} is P: none of the 0 gaps other than 1 wins
+$ ./solve 18 24 33 4 43
+{18,24,33,4,43} is P: none of the 21 gaps other than 1 wins
+$ ./solve 18 24 33 5 14
+{18,24,33,5,14} is P: none of the 17 gaps other than 1 wins
+# 6 loses to 9, which leaves {6,9}
+$ ./solve 18 24 33 7 9
+{18,24,33,7,9} is P: none of the 17 gaps other than 1 wins
+# 9 loses to 6, which leaves {6,9}
+$ ./solve 18 24 33 10 65
+{18,24,33,10,65} is P: none of the 34 gaps other than 1 wins
+# 12 loses to 15, which leaves {12,15,18}
+$ ./solve 18 24 33 13 17
+{18,24,33,13,17} is P: none of the 27 gaps other than 1 wins
+# 15 loses to 12, which leaves {12,15,18}
+# 21 loses to 12, which leaves {12,18,21}
+# 27 loses to 30, which leaves {18,24,27,30,33}
+# 30 loses to 27, which leaves {18,24,27,30,33}
+# 39 loses to 30, which leaves {18,24,30,33,39}
+$ ./solve 18 24 33 45 34
+{18,24,33,45,34} is P: none of the 59 gaps other than 1 wins
+$ ./solve 18 24 33 63 22
+{18,24,33,63,22} is P: none of the 50 gaps other than 1 wins
+# {21,30,33,39,45,48}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 21 30 33 39 45 48 2 3
+{21,30,33,39,45,48,2,3} is P: none of the 0 gaps other than 1 wins
+$ ./solve 21 30 33 39 45 48 3 2
+{21,30,33,39,45,48,3,2} is P: none of the 0 gaps other than 1 wins
+$ ./solve 21 30 33 39 45 48 4 17
+{21,30,33,39,45,48,4,17} is P: none of the 19 gaps other than 1 wins
+$ ./solve 21 30 33 39 45 48 5 23
+{21,30,33,39,45,48,5,23} is P: none of the 22 gaps other than 1 wins
+# 6 loses to 9, which leaves {6,9}
+$ ./solve 21 30 33 39 45 48 8 9
+{21,30,33,39,45,48,8,9} is P: none of the 18 gaps other than 1 wins
+# 9 loses to 6, which leaves {6,9}
+# 12 loses to 18, which leaves {12,18,21}
+$ ./solve 21 30 33 39 45 48 15 19
+{21,30,33,39,45,48,15,19} is P: none of the 38 gaps other than 1 wins
+# 18 loses to 12, which leaves {12,18,21}
+$ ./solve 21 30 33 39 45 48 19 15
+{21,30,33,39,45,48,19,15} is P: none of the 38 gaps other than 1 wins
+$ ./solve 21 30 33 39 45 48 24 52
+{21,30,33,39,45,48,24,52} is P: none of the 74 gaps other than 1 wins
+$ ./solve 21 30 33 39 45 48 27 29
+{21,30,33,39,45,48,27,29} is P: none of the 51 gaps other than 1 wins
+$ ./solve 21 30 33 39 45 48 36 35
+{21,30,33,39,45,48,36,35} is P: none of the 57 gaps other than 1 wins
+$ ./solve 21 30 33 39 45 48 57 32
+{21,30,33,39,45,48,57,32} is P: none of the 57 gaps other than 1 wins
+# {24,27,30,33,36,39,42}: a winning reply to each move that the Quiet End Theorem leaves
+$ ./solve 24 27 30 33 36 39 42 2 3
+{24,27,30,33,36,39,42,2,3} is P: none of the 0 gaps other than 1 wins
+$ ./solve 24 27 30 33 36 39 42 3 2
+{24,27,30,33,36,39,42,3,2} is P: none of the 0 gaps other than 1 wins
+$ ./solve 24 27 30 33 36 39 42 4 15
+{24,27,30,33,36,39,42,4,15} is P: none of the 17 gaps other than 1 wins
+$ ./solve 24 27 30 33 36 39 42 5 12
+{24,27,30,33,36,39,42,5,12} is P: none of the 18 gaps other than 1 wins
+# 6 loses to 9, which leaves {6,9}
+$ ./solve 24 27 30 33 36 39 42 7 9
+{24,27,30,33,36,39,42,7,9} is P: none of the 17 gaps other than 1 wins
+# 9 loses to 6, which leaves {6,9}
+$ ./solve 24 27 30 33 36 39 42 12 5
+{24,27,30,33,36,39,42,12,5} is P: none of the 18 gaps other than 1 wins
+$ ./solve 24 27 30 33 36 39 42 15 4
+{24,27,30,33,36,39,42,15,4} is P: none of the 17 gaps other than 1 wins
+$ ./solve 24 27 30 33 36 39 42 18 14
+{24,27,30,33,36,39,42,18,14} is P: none of the 30 gaps other than 1 wins
+$ ./solve 24 27 30 33 36 39 42 21 14
+{24,27,30,33,36,39,42,21,14} is P: none of the 30 gaps other than 1 wins
+$ ./solve 24 27 30 33 36 39 42 45 10
+{24,27,30,33,36,39,42,45,10} is P: none of the 29 gaps other than 1 wins

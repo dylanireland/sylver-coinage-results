@@ -1,0 +1,36 @@
+position,outcome,winning_reply,settles,programs,bound_for_odd_moves,searched_to,seconds,threads,positions_computed,depends_on,status
+16 44 106,P,,the replies 44 and 106 to 16 lose,A and B,111,753,2335,4,49508640653,8 10 12 14; 8 10 22; 8 12 18 22,new
+16 36 74,P,,the reply 74 to 16 loses,A and B,83,353,125,4,2480842949,8 10 12 14; 8 10 22; 8 12 26 30,new
+16 40 76 98,P,,the answers 76 and 98 to 40 lose,A and B,99,977,932,4,22172673921,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,new
+16 40 76 106,P,,the answers 76 and 106 to 40 lose,A and B,103,2817,1072,4,36389498274,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,new
+16 40 76 110,P,,the answers 76 and 110 to 40 lose,A and B,105,1281,2365,2,36579969614,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,new
+16 40 84 98,P,,the answers 84 and 98 to 40 lose,A and B,103,833,3816,2,32123168555,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,new
+16 40 90 100,P,,the answers 90 and 100 to 40 lose,A and B,107,833,4401,2,40933760292,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,new
+16 40 90 108,P,,the answers 90 and 108 to 40 lose,A and B,111,1281,2883,2,55461025625,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,new
+16 40 90 111,P,,the answer 90 to 40 loses,A and B,finitely many moves,,6865,2,36939735273,,new
+16 40 92 114,P,,the answers 92 and 114 to 40 lose,A,115,,,,,,new
+16 40 92 122,P,,the answers 92 and 122 to 40 lose,A,119,,,,,,new
+16 44,N,106,,A and B,,,,,,16 44 106,new
+16 106,N,44,,A and B,,,,,,16 44 106,new
+16 74,N,36,,A and B,,,,,,16 36 74,new
+16 40 76,N,98 106 110,,A and B,,,,,,16 40 76 98; 16 40 76 106; 16 40 76 110,new
+16 40 84,N,98,,A and B,,,,,,16 40 84 98,new
+16 40 90,N,100 108 111,,A and B,,,,,,16 40 90 100; 16 40 90 108; 16 40 90 111,new
+16 40 92,N,114 122,,A,,,,,,16 40 92 114; 16 40 92 122,new
+16 40 98,N,76 84,,A and B,,,,,,16 40 76 98; 16 40 84 98,new
+16 40 100,N,90,,A and B,,,,,,16 40 90 100,new
+16 40 106,N,76,,A and B,,,,,,16 40 76 106,new
+16 40 108,N,90,,A and B,,,,,,16 40 90 108,new
+16 40 110,N,76,,A and B,,,,,,16 40 76 110,new
+16 40 114,N,92,,A,,,,,,16 40 92 114,new
+16 40 122,N,92,,A,,,,,,16 40 92 122,new
+16 28 50,P,,the reply 50 to 16 loses,A and B,59,465,4,4,101724764,8 10 12 14; 8 12 18 22,earlier work: Cilibrasi (by one search program)
+16 38 72,P,,the replies 38 and 72 to 16 lose,A and B,85,369,132,4,2976653692,8 10 12 14; 8 12 18 22,earlier work: Cilibrasi (by one search program); Zhang (two programs)
+16 42 70,P,,the replies 42 and 70 to 16 lose,A and B,97,561,406,2,8748075644,8 10 12 14,earlier work: Zhang (two programs)
+16 40 52 54,P,,the answers 52 and 54 to 40 lose,A and B,65,305,14,4,407903625,8 10 12 14; 8 10 22; 8 12 26 30,earlier work: Cilibrasi (by one search program); Zhang (two programs)
+16 40 61 62,P,,the answer 62 to 40 loses,A and B,finitely many moves,,52,4,1072233850,,earlier work: Cilibrasi (by one search program)
+16 40 60 82,P,,the answers 60 and 82 to 40 lose,A and B,83,513,141,4,4279533937,8 10 12 14; 8 10 22; 8 12 26 30,earlier work: Cilibrasi (by one search program); Zhang
+16 40 44 66,P,,the answer 66 to 40 loses,A and B,67,465,19,4,573778376,8 10 12 14,earlier work: Cilibrasi (by one search program)
+16 40 68 74,P,,the answers 68 and 74 to 40 lose,A and B,83,401,535,2,4397735670,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,"earlier work: 68: Zhang; 74: Cilibrasi (by one search program), with 107"
+16 40 68 86,P,,the answers 68 and 86 to 40 lose,A and B,89,657,890,2,8207564425,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,earlier work: Zhang (two programs)
+16 35 40 116,P,,the answer 116 to 40 loses,A and B,finitely many moves,,8,4,132282498,,earlier work: Cilibrasi (by one search program); Zhang (certificate)

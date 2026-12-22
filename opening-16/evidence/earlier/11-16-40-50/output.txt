@@ -1,0 +1,2 @@
+{11,16,40,50} P
+  half [8,11,20,25], least odd number 11; 344 halves, 23912 positions, 1719 P

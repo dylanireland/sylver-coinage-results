@@ -1,0 +1,84 @@
+# {18,24,39} is not a P position: 10 wins
+$ ./solve -r 10 18 24 39
+{10,18,24,39} is P: none of the 38 gaps other than 1 wins
+  2 loses to 3
+  3 loses to 2
+  4 loses to 41
+  5 loses to 14
+  6 loses to 47
+  7 loses to 19
+  8 loses to 25
+  9 loses to 32
+  11 loses to 15
+  12 loses to 33
+  13 loses to 15
+  14 loses to 5
+  15 loses to 11
+  16 loses to 11
+  17 loses to 33
+  19 loses to 7
+  21 loses to 14
+  22 loses to 26
+  23 loses to 7
+  25 loses to 8
+  26 loses to 14
+  27 loses to 35
+  29 loses to 61
+  31 loses to 53
+  32 loses to 9
+  33 loses to 12
+  35 loses to 22
+  37 loses to 8
+  41 loses to 4
+  43 loses to 21
+  45 loses to 51
+  47 loses to 6
+  51 loses to 37
+  53 loses to 31
+  55 loses to 61
+  61 loses to 29
+  65 loses to 71
+  71 loses to 65
+$ ./scan 100000 10 18 24
+{10,18,24} [12,17,31,39]
+  replies to even moves: 2:3 4:6 6:4 8:22 14:5 16:11 22:37 26:25 32:9
+# {8,34,38}: 7819 loses to 7831; the winning moves are 12 and 897767
+$ ./solve 8 34 38 7819 7831
+{8,34,38,7819,7831} is P: none of the 3933 gaps other than 1 wins
+$ ./solve 8 34 38 7819
+{8,34,38,7819} is N, winning moves: 7831
+$ ./scan 1000000 8 34 38
+{8,34,38} [12,897767]
+  replies to even moves: 2:3 4:6 6:4 10:22 14:27 18:13 20:23 22:55 26:83 28:17 30:49337 36:105 44:25 52:29 60:19
+# {12,16,20,82,90}: 1199 and 1207 lose to 1193 and to 1201; the winning move is 9357
+$ ./solve 12 16 20 82 90 1193 1199
+{12,16,20,82,90,1193,1199} is P: none of the 623 gaps other than 1 wins
+$ ./solve 12 16 20 82 90 1193 1207
+{12,16,20,82,90,1193,1207} is P: none of the 625 gaps other than 1 wins
+$ ./solve 12 16 20 82 90 1199
+{12,16,20,82,90,1199} is N, winning moves: 1193 1201
+$ ./solve 12 16 20 82 90 1207
+{12,16,20,82,90,1207} is N, winning moves: 1193 1201
+$ ./scan 100000 12 16 20 82 90
+{12,16,20,82,90} [9357]
+  replies to even moves: 2:3 4:6 6:7 8:86 10:31 14:73 18:65 22:39 26:29 30:11 34:45 38:15 42:37 46:19 50:61 54:203 58:247 62:143 66:77 70:1825 74:57 78:35 86:1181
+# {10,36,62,68}: 2353 wins, and 2383 loses to it; the winning moves are 52 and 2353
+$ ./solve 10 36 62 68 2353
+{10,36,62,68,2353} is P: none of the 1225 gaps other than 1 wins
+$ ./scan 100000 10 36 62 68
+{10,36,62,68} [52,2353]
+  replies to even moves: 2:3 4:6 6:4 8:22 12:7 14:73 16:9 18:41 22:65 24:59 26:3899 28:13 32:15 34:141 38:141 42:55 44:13 48:55 54:89 58:665 64:21 74:5 84:29 94:151
+# four P positions that give a missing winning move in {12,16,20,66,74}, {12,16,20,94},
+# {12,20,28,74,78} and {12,38,42,68}
+$ ./scan 100000 12 16 20 62 66
+{12,16,20,62,66} P
+  replies to even moves: 2:3 4:6 6:7 8:87 10:31 14:73 18:65 22:39 26:29 30:11 34:45 38:15 42:37 46:19 50:61 54:35 58:8 70:215
+$ ./scan 100000 12 16 20 94 98
+{12,16,20,94,98} P
+  replies to even moves: 2:3 4:6 6:7 8:121 10:31 14:73 18:65 22:39 26:29 30:11 34:45 38:15 42:37 46:19 50:61 54:203 58:247 62:143 66:77 70:1825 74:779 78:35 82:685 86:2759 90:657 102:1613
+$ ./scan 100000 12 20 28 66 74
+{12,20,28,66,74} P
+  replies to even moves: 2:3 4:6 6:47 8:70 10:7 14:15 16:62 18:7 22:17 26:31 30:27 34:29 38:83 42:53 46:45 50:207 54:79 58:91 62:93 70:77 82:73
+$ ./scan 100000 12 38 42 64 68
+{12,38,42,64,68} P
+  replies to even moves: 2:3 4:6 6:17 8:23 10:7 14:16 16:169 18:71 20:17 22:119 26:35 28:15 30:11 32:9 34:41 40:9 44:161 46:137 52:111 56:69 58:25 70:37 82:63 94:87

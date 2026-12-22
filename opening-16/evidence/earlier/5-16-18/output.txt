@@ -1,0 +1,2 @@
+{5,16,18} P
+  half [5,8,9], least odd number 5; 19 halves, 139 positions, 18 P

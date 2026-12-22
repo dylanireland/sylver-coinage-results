@@ -1,0 +1,4 @@
+{4,6} P (odd numbers to 17)
+  half [2,3], largest gap 1, 1 gaps, symmetric; 2 halves, 17 positions, 5 P
+  no odd move wins
+  2 [2] N by 3

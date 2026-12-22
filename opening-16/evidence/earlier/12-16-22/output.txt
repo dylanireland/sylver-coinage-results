@@ -1,0 +1,14 @@
+{12,16,22} P (odd numbers to 65)
+  half [6,8,11], largest gap 21, 11 gaps, symmetric; 42 halves, 22943 positions, 2439 P
+  no odd move wins
+  2 [2] N by 3
+  4 [4,22] N by 6 (even)
+  6 [6,16] N by 7
+  8 [8,12,22] N by 18 (even)
+  10 [10,12,16] N by 31
+  14 [12,14,16,22] N by 47
+  18 [12,16,18,22] N by 15
+  20 [12,16,20,22] N by 39
+  26 [12,16,22,26] N by 23
+  30 [12,16,22,30] N by 51
+  42 [12,16,22,42] N by 25

@@ -1,0 +1,866 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\setlength{\textwidth}{6.3in}
+\setlength{\oddsidemargin}{0.1in}
+\setlength{\evensidemargin}{0.1in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-0.4in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\certfile}{five/data/certificate\_5\_181\_184.txt.gz}
+
+\title{Positions containing 5 in Sylver coinage,\\ and a negative answer to a question of Guy}
+\author{Dylan Ireland}
+\date{December 2026. Not peer reviewed.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Sylver coinage two players alternately name positive integers that are not sums of numbers
+named before, and whoever names 1 loses. In 1976 Guy asked twenty questions about the game. Five
+of them concern the positions $\{5,a,b\}$ from which the player to move loses, sorted into three
+shapes. Question 18 asks whether $|a-b|$ is 1 or 2 in the first shape, written
+$\{5,a,2a,b,2b\}$. We show that $\{5,181,184\}$ is such a position, and three independent programs find that it is
+the least example. So the answer is no. That the position is lost for the player to move is proved by a certificate
+that a short program checks from the rules of the game; that it is the least is a computation,
+not a proof. We also prove an exact rule for all positions containing 5, which makes precise the recipe
+given without proof in \emph{Winning Ways} for its tables of such positions: the outcome of a position is decided by at most twelve numbers,
+each attached to a one-parameter family of positions that contains at most one lost position.
+Computations with this rule give data on questions 15, 16, 17 and 19, which stay open: among
+other things the differences $|a-b|$ in the first shape take the values 1, 2, 3, 4, 6, 8 and 9
+for $b\le 1602$ (two independent programs).
+\end{abstract}
+
+\section{Introduction}
+
+Sylver coinage is a game of Conway, described in Chapter 18 of \emph{Winning Ways}
+\cite{WW}. Two players alternately name positive integers. A number may not be named if it is
+a sum of numbers already named, repetitions allowed. The player who names 1 loses. Since
+$1$ ends the game, we may as well forbid it and say that a player who has no other move loses.
+
+After the numbers $g_1,\dots,g_k$ have been named, the numbers that can no longer be named are
+the positive elements of
+\[
+\gen{g_1,\dots,g_k}=\{n_1g_1+\dots+n_kg_k : n_1,\dots,n_k\in\N\},\qquad \N=\{0,1,2,\dots\},
+\]
+so a position is determined by this set. Following Guy \cite{Guy} we also write
+$\{g_1,\dots,g_k\}$ for the position. A position is a \emph{P position} if the player who has
+just moved (the previous player) wins with best play, and an \emph{N position} if the next player
+wins.
+
+Guy's paper \cite{Guy} lists twenty questions about the game. Questions 15 to 19 are about the
+P positions $\{5,a,b\}$. We did not read the text of \cite{Guy}. We use the transcription
+on Sicherman's page \cite{S20q}, which records the status of the twenty questions as of
+February 7, 2001. There the five questions read as follows (letters set in italics here).
+\begin{itemize}
+\item[15.] In $\{5,a,b\}$, does $b/a$ approach 1 for $\{5,a,2a,b,2b\}$?
+\item[16.] In $\{5,a,b\}$, does $b/a$ approach 1 for $\{5,a,2a,b,a+b\}$?
+\item[17.] In $\{5,a,b\}$, does $b/a$ approach 3 for $\{5,a,2a,3a,b\}$?
+\item[18.] In $\{5,a,b\}$, is $|a-b|=1$ or $2$ for $\{5,a,2a,b,2b\}$?
+\item[19.] Are there infinitely many $\{5,a,b\}$ for $\{5,a,2a,3a,b\}$?
+\end{itemize}
+Sicherman marks questions 15, 16, 17 and 19 as unknown, and the note on question 18 says that its writer does not remember whether a counterexample
+has been found. The same questions are raised in the
+section \emph{5-Pairs} of \emph{Winning Ways} \cite[p.~602]{WW}, where the authors say, in both editions, that in the relevant type of position it seems that $x$ and $y$ \emph{always differ by 1 or 2}. We have found
+no earlier counterexample to question 18 and no published answer to the other four.
+
+In these questions the braces list 5 and the least number that can no longer be named in each of
+the four other classes modulo 5. Section \ref{sec:reading} shows that this is the convention of
+\cite{WW}. The results of this paper are the following.
+\begin{itemize}
+\item Theorem \ref{thm:main}: $\{5,181,184\}$ is a P position of the shape $\{5,a,2a,b,2b\}$ with
+$|a-b|=3$. So the answer to question 18 is no. The proof is a certificate,
+a finite list of positions with a reply to every move, which a short program checks from the rules of the game.
+\item Proposition \ref{prop:least}: it is the least such position, whether one orders by $a$,
+by $b$, by the number of legal moves or by the largest legal move. This rests on an exhaustive
+computation by three independent programs.
+\item Section \ref{sec:pairs}: structure lemmas with complete proofs. The P positions $\{5,a,b\}$ form a graph on the integers prime to 5 in which every number has
+one, two or three partners, at most one in each of three residue classes, and the three shapes of Guy's
+questions are exactly the three possible forms of a position $\{5,a,b\}$.
+\item Theorem \ref{thm:rule}: an exact rule for the outcome of every position containing 5, with
+a complete proof. The rule makes precise the recipe by which the tables of P positions
+containing 5 in \cite[pp.~588-590]{WW} were computed, for which no proof is given there.
+\item Section \ref{sec:data}: data on questions 15, 16, 17 and 19. Nothing there is proved. Each
+number is marked with the number of independent programs behind it.
+\end{itemize}
+The programs, the certificate and the tables are in the repository that contains this paper
+\cite{repo}; files are cited by their path in it, for instance \file{five/verify.py}.
+
+\section{Definitions}\label{sec:defs}
+
+A \emph{numerical semigroup} is a set $S\subseteq\N$ that contains 0, is closed under addition
+and has a finite complement in $\N$. The elements of $\N\setminus S$ are the \emph{gaps} of $S$,
+their number is the \emph{genus} $g(S)$, and the largest gap is the \emph{Frobenius number}
+$F(S)$ (for $S\neq\N$). The set $\gen{g_1,\dots,g_k}$ is a numerical semigroup if and only if
+$\gcd(g_1,\dots,g_k)=1$. See \cite{RGS} for background.
+
+\begin{definition}
+A \emph{position} is a numerical semigroup $S$ with $1\notin S$. A \emph{move} of $S$ is a gap
+$x\ge 2$ of $S$; it leads to the position $\gen{S,x}=\{s+nx: s\in S,\ n\in\N\}$, called an
+\emph{option} of $S$. A position is P if all its options are N, and N if at least one of its
+options is P.
+\end{definition}
+
+An option has smaller genus, so the definition is a valid recursion. The only position without
+moves is $\gen{2,3}$, which is therefore P. A move $x$ with $\gen{S,x}$ P is a \emph{winning
+move}. In the game, a position arises as soon as the numbers named have greatest common divisor
+1; every position treated in this paper is of that kind, because $\{5,a\}$ with $a$ prime to 5 is
+one.
+
+\begin{lemma}[strategy stealing]\label{lem:steal}
+Let $S$ be a position with $F=F(S)>1$ such that for every integer $n$ exactly one of $n$ and
+$F-n$ lies in $S$. Then $S$ is N.
+\end{lemma}
+
+\begin{proof}
+$F$ is a move, and $T=S\cup\{F\}=\gen{S,F}$ because $F+s>F$ for $s\in S$, $s>0$. If $T$ is P, then
+$F$ is a winning move. Otherwise $T$ has a winning move $y$. Then $y$ is a gap of $S$, so
+$F-y\in S$ and $F\in\gen{S,y}$. Hence $\gen{S,y}=\gen{T,y}$ is P and $y$ is a winning move of
+$S$.
+\end{proof}
+
+Semigroups with the property of the lemma are called symmetric. The argument is classical; see \cite{Sich} and Propositions 1 and 2 of \cite{BBRWZ}.
+
+\paragraph{Least elements modulo 5.} Let $S$ be a numerical semigroup with $5\in S$. For a
+residue class $r$ modulo 5 let $w_r=w_r(S)$ be the least element of $S$ congruent to $r$; so
+$w_0=0$. Indices of $w$ are always read modulo 5. The set $\{w_1,w_2,w_3,w_4\}$ is the
+\emph{Ap\'ery set} of $S$ with respect to 5 (without its element 0), and we call
+$(w_1,w_2,w_3,w_4)$ the \emph{Ap\'ery tuple}. An integer $n$ lies in $S$ if and only if
+$n\ge w_n$, where the index is the class of $n$. Hence the tuple determines $S$, the gaps of $S$
+in the class $r$ are the numbers $w_r-5t$ with $t\ge1$ that are positive, and
+\begin{equation}\label{eq:genus}
+g(S)=\sum_{r=1}^4\frac{w_r-r}{5},\qquad F(S)=\max(w_1,w_2,w_3,w_4)-5 .
+\end{equation}
+
+\begin{lemma}[Kunz \cite{Kunz}; see \cite{RGS}]\label{lem:kunz}
+Positive integers $w_1,\dots,w_4$ with $w_r\equiv r \pmod 5$ form the Ap\'ery tuple of a
+numerical semigroup containing 5 if and only if, with $w_0=0$,
+\begin{equation}\label{eq:kunz}
+w_i+w_j\ge w_{i+j}\qquad\text{for all classes } i,j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If the $w_r$ come from $S$, then $w_i+w_j$ is an element of $S$ in the class $i+j$. Conversely,
+put $S=\bigcup_{r=0}^{4}(w_r+5\N)$. If $m\in w_i+5\N$ and $n\in w_j+5\N$, then $m+n$ is in the
+class $i+j$ and is at least $w_i+w_j\ge w_{i+j}$, so $m+n\in S$. The complement of $S$ is finite
+and the least element of $S$ in the class $r$ is $w_r$.
+\end{proof}
+
+A numerical semigroup containing 5 is a position if and only if $w_1\ge 6$. We say that a
+position \emph{contains 5} if $5\in S$; this allows $2$, $3$ or $4$ to lie in $S$ as well.
+
+\section{Guy's questions and how we read them}\label{sec:reading}
+
+The set $\{5,a,2a,b,2b\}$ generates the same semigroup as $\{5,a,b\}$, so the longer brace does
+not describe a different position. It describes a condition on $a$ and $b$.
+
+\paragraph{The reading.} The brace lists 5 followed by the Ap\'ery set with respect to 5 of
+the position $\gen{5,a,b}$: the least number in each of the classes $1,2,3,4$ modulo 5 that can
+no longer be named. So question 18 asks: \emph{if $\gen{5,a,b}$ is a P position whose Ap\'ery set
+is $\{a,2a,b,2b\}$, is $|a-b|$ equal to 1 or 2?}
+
+This is the convention of \emph{Winning Ways}, of which Guy is an author. There a position
+containing 5 is described by four numbers, the least number of each of the four other classes
+that can no longer be named \cite[pp.~587, 590]{WW}. The section \emph{5-Pairs}
+\cite[p.~602]{WW} sorts the P positions $\{5,x,y\}$ into three types by these four numbers.
+In the first type they are $x,2x,3x,y$; the book says that $y/x$ seems to tend to 3 and asks
+whether there are infinitely many (questions 17 and 19). The second type consists of the
+remaining positions with $x+y$ a multiple of 5; here $y/x$ seems to tend to 1 and it seems that
+$x$ and $y$ \emph{always differ by 1 or 2} (questions 15 and 18). In the third type the four
+numbers are $x,y,x+y,2y$, and $y/x$ seems to tend to 1 (question 16). By
+Lemma \ref{lem:shapes} below, the second type is the one with Ap\'ery set $\{x,2x,y,2y\}$, and
+the three types are all the forms that the Ap\'ery set of a position $\gen{5,a,b}$ can take
+when neither of $a,b$ is redundant.
+
+Two further observations agree with this. Eaton and Herzinger \cite[p.~13]{EH} report that for
+question 14 Guy defines a 4-pair to be an ordered pair $(a,b)$ such that $ab$ is odd and
+$\{4,a,2a,b\}$ is a P position; there $\{a,2a,b\}$ is the Ap\'ery set of $\gen{4,a,b}$ with
+respect to 4 when $a<b<3a$ and $a\not\equiv b \pmod 4$, which holds for the seven examples they
+quote. And the published lists agree with our computations: the list of pairs in
+\cite[Fig.~8, p.~587]{WW}, which stops near 100, wherever we could read it, and Sicherman's
+list \cite{Smn} for $\{5,n\}$, $n\le 39$, whose bracketed entries we read as the winning moves,
+in every entry. Hughes \cite{Hughes} extends the latter to $n\le 42$; the entries stated there for $n=41$ and $n=42$, the winning moves $39,42$ and $41,43$, also agree with ours. On these
+lists the P positions of shape I have differences 1 and 2 only.
+
+Page numbers of \cite{WW} refer to the first edition. The second edition has the section
+\emph{5-Pairs} unchanged on page 635 of volume 3, with the same remark and no counterexample. The
+1976 article \cite{Guy} itself was not read.
+
+\begin{lemma}[the three shapes]\label{lem:shapes}
+Let $a,b\ge 2$ be integers prime to 5 with $a\notin\gen{5,b}$ and $b\notin\gen{5,a}$, and let
+$S=\gen{5,a,b}$. Then exactly one of the following holds.
+\begin{itemize}
+\item[\textup{(i)}] $b\equiv -a \pmod 5$. Then $a<4b$, $b<4a$ and the Ap\'ery set of $S$ is
+\[
+\{a,\ b,\ \min(2a,3b),\ \min(2b,3a)\}.
+\]
+It equals $\{a,2a,b,2b\}$ if and only if
+$\tfrac23\le b/a\le\tfrac32$, and it equals $\{a,2a,3a,b\}$ if and only if $b/a\ge\tfrac32$.
+\item[\textup{(ii)}] $b\equiv 3a \pmod 5$. Then $a/2<b<3a$ and the Ap\'ery set is
+$\{a,2a,b,a+b\}$.
+\item[\textup{(iii)}] $b\equiv 2a \pmod 5$, that is $a\equiv 3b$. Then \textup{(ii)} holds with
+$a$ and $b$ exchanged.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+If $b\equiv a$, the smaller of the two numbers generates the larger together with 5. So $b$ is
+congruent to $-a$, $3a$ or $2a$. Every element of $S$ is $5t+xa+yb$ with $t,x,y\in\N$, so the
+least element of a class is the least number $xa+yb$ in it.
+
+(i) Here $a+b$ is a multiple of 5, and $xa+yb\equiv(x-y)a$. If $x,y\ge1$, then
+$(x-1)a+(y-1)b$ is smaller and in the same class. So the least element of the class of $ja$,
+$1\le j\le 4$, is $ja$ or $(5-j)b$, whichever is smaller:
+\[
+w_a=\min(a,4b),\quad w_{2a}=\min(2a,3b),\quad w_{3a}=\min(3a,2b),\quad w_{4a}=\min(4a,b).
+\]
+Since $b\equiv 4a$ and $b\notin\gen{5,a}$, we have $b<4a$; in the same way $a<4b$. This gives
+the Ap\'ery set. If $2a\le 3b$ and $2b\le 3a$ it is $\{a,2a,b,2b\}$. If $2b>3a$, then $2a<3b$
+and it is $\{a,2a,3a,b\}$, which is not of the form $\{a,2a,b,2b\}$ because its element in the
+class of $3a$ is $3a\ne 2b$. The case $2a>3b$ is the same with $a$ and $b$ exchanged.
+
+(ii) Now $2a+b\equiv 0$ and $a+3b\equiv 0$. If $x\ge2$ and $y\ge1$, or $x\ge1$ and $y\ge3$, or
+$x\ge 5$, or $y\ge5$, a smaller number of the same class is obtained by subtracting $2a+b$,
+$a+3b$, $5a$ or $5b$. The remaining pairs $(x,y)$ give the candidates $ja$ and $jb$
+($1\le j\le 4$), $a+b$ and $a+2b$, and $xa+yb$ lies in the class of $(x+3y)a$. Sorting the
+candidates by class,
+\[
+w_a=\min(a,2b),\quad w_{2a}=\min(2a,4b,a+2b),\quad w_{3a}=\min(3a,b),\quad
+w_{4a}=\min(4a,3b,a+b).
+\]
+Since $b\equiv 3a$ and $b\notin\gen{5,a}$ we have $b<3a$, and since $a\equiv 2b$ and
+$a\notin\gen{5,b}$ we have $a<2b$. Then the four minima are $a$, $2a$, $b$ and $a+b$.
+
+(iii) If $b\equiv 2a$ then $3b\equiv 6a\equiv a$, and (ii) applies to the pair $(b,a)$.
+\end{proof}
+
+\begin{definition}\label{def:shapes}
+Let $a,b$ be as in Lemma \ref{lem:shapes}. The position $\gen{5,a,b}$ has \emph{shape I} if its
+Ap\'ery set is $\{a,2a,b,2b\}$, \emph{shape II} if it is $\{a,2a,b,a+b\}$, and \emph{shape III}
+if it is $\{a,2a,3a,b\}$. Shape I is symmetric in $a$ and $b$, and we write its pairs with
+$a<b$. In shapes II and III the letter $a$ always denotes the number whose double is in the
+Ap\'ery set.
+\end{definition}
+
+So shape I means $b\equiv -a \pmod 5$ and $a<b\le \tfrac32a$; shape II means $b\equiv 3a$ and
+$a/2<b<3a$; shape III means $b\equiv -a$ and $\tfrac32a\le b<4a$. Every position $\gen{5,a,b}$
+with $a,b$ as in the lemma has exactly one shape, up to the names of $a$ and $b$, except that
+$b=\tfrac32a$ gives both shape I and shape III. In shape I the difference $b-a$ is congruent to
+$-2a$ modulo 5:
+\begin{equation}\label{eq:residues}
+b-a\equiv 1,2,3,4 \pmod 5 \quad\text{according as}\quad a\equiv 2,4,1,3 \pmod 5 .
+\end{equation}
+By \eqref{eq:genus}, a position of shape I has genus $3(a+b)/5-2$ and Frobenius number $2b-5$.
+
+\section{Pairs}\label{sec:pairs}
+
+\begin{definition}
+Let $a\ge2$ be prime to 5. A \emph{partner} of $a$ is a winning move of the position
+$\gen{5,a}$, that is, a gap $b\ge 2$ of $\gen{5,a}$ such that $\gen{5,a,b}$ is P.
+\end{definition}
+
+\begin{lemma}\label{lem:two}
+For $a\ge 2$ prime to 5 the position $\gen{5,a}$ is N. If $b$ is a partner of $a$, then $b$ is
+prime to 5, $a\notin\gen{5,b}$, and $a$ is a partner of $b$.
+\end{lemma}
+
+\begin{proof}
+The Ap\'ery tuple of $\gen{5,a}$ consists of $a,2a,3a,4a$, so $F=4a-5>1$. Let $n$ be an integer
+and let $j\in\{0,\dots,4\}$ with $n\equiv ja$. Then $n\in\gen{5,a}$ if and only if $n\ge ja$.
+Since $F-n\equiv(4-j)a$, we have $F-n\in\gen{5,a}$ if and only if $4a-5-n\ge(4-j)a$, that is
+$n\le ja-5$, that is $n<ja$. So exactly one of $n$, $F-n$ lies in $\gen{5,a}$, and
+Lemma \ref{lem:steal} applies. A partner $b$ is a gap of $\gen{5,a}$, so it is not a multiple
+of 5. If $a$ were in $\gen{5,b}$, then $\gen{5,a,b}=\gen{5,b}$ would be N by the first part.
+So $a$ is a gap of $\gen{5,b}$, and it is a winning move there.
+\end{proof}
+
+Thus the partner relation is symmetric, every number $a\ge2$ prime to 5 has at least one
+partner, and every P position generated by 5 and two further numbers is $\gen{5,a,b}$ for a
+pair of partners, to which Lemma \ref{lem:shapes} applies.
+
+\begin{lemma}[partners are independent]\label{lem:anti}
+If $b\ne b'$ are partners of $a$, then $b'\notin\gen{5,a,b}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $b'\in\gen{5,a,b}$. Since $b'\notin\gen{5,a}$, a representation of $b'$ uses $b$, so
+$b'>b$. Every element of $\gen{5,a,b'}$ outside $\gen{5,a}$ is at least $b'$, so $b$ is a gap of
+$\gen{5,a,b'}$, and the move $b$ leads from the P position $\gen{5,a,b'}$ to
+$\gen{5,a,b',b}=\gen{5,a,b}$, which is P. A P position has no P option.
+\end{proof}
+
+\begin{proposition}[partners by class]\label{prop:matching}
+Let $a\ge 2$ be prime to 5.
+\begin{itemize}
+\item[\textup{(a)}] Every partner of $a$ is congruent to $-a$, $2a$ or $3a$ modulo 5, and $a$
+has at most one partner in each of these classes and at least one in all.
+\item[\textup{(b)}] The partner $b\equiv -a$, if there is one, gives a position of shape I or
+of shape III (with $a$ or $b$ as the number that is doubled). The partner $b\equiv 3a$ gives
+shape II with $a$ doubled, and the partner $b\equiv 2a$ gives shape II with $b$ doubled.
+\item[\textup{(c)}] If $b$ is the partner of $a$ with $b\equiv -a$, then every other partner
+of $a$ is a number $y\equiv 3a$ with $b-a<y<3a$ or a number $z\equiv 2a$ with $b/2<z<2a$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+(a) A partner $b\equiv a$ would be smaller than $a$, so that $a\in\gen{5,b}$, against
+Lemma \ref{lem:two}. If $b<b'$ are partners in one class, then $b'\in\gen{5,b}$, against
+Lemma \ref{lem:anti}. (b) is Lemma \ref{lem:shapes}. (c) By (a) another partner is $y\equiv 3a$
+or $z\equiv 2a$, and $y<3a$, $z<2a$ because they are gaps of $\gen{5,a}$. Now $a+y\equiv 4a\equiv b$
+and $2z\equiv 4a\equiv b$. If $a+y\le b$ then $b\in\gen{5,a,y}$, and if $2z\le b$ then
+$b\in\gen{5,z}$; both contradict Lemma \ref{lem:anti}.
+\end{proof}
+
+So the P positions $\{5,a,b\}$ form a graph on the integers $a\ge 2$ prime to 5 in which every
+vertex has degree 1, 2 or 3, with at most one edge of each of three kinds. Questions 15, 17, 18
+and 19 are about the edges $b\equiv -a$, and question 16 is about the others. Part (c) says, for
+instance, that a number $a$ with a shape III partner $b>3a$ has no partner $z\le\tfrac32a$ in
+the class of $2a$ and no partner $y\le 2a$ in the class of $3a$.
+
+\begin{remark}[small numbers]\label{rem:small}
+The only P positions generated by 5 and two further numbers of which one is less than 5 are
+$\gen{2,3}$ and $\gen{4,5,11}$. Positions generated by 5 and one further number, such as $\gen{5,2,4}=\gen{2,5}$, are N by
+Lemma \ref{lem:two}. The remaining candidates are $\gen{2,3}$, $\gen{3,5,b}$ with
+$b\in\{4,7\}$, and $\gen{4,5,b}$ with $b\in\{6,7,11\}$. One checks from the definition, in this
+order, that $\gen{3,4,5}$ is N (winning move 2), $\gen{4,5,6,7}$ is P,
+$\gen{3,5,7}$, $\gen{4,5,6}$ and $\gen{4,5,7}$ are N (winning moves 2, 7 and 6), and
+$\gen{4,5,11}$ is P (its moves are 2, 3, 6 and 7). The position $\gen{4,5,11}$ has shape III
+with $(a,b)=(4,11)$, and $\gen{2,3}=\gen{5,2,3}$ has $b=\tfrac32a$, so that it is of shape I and
+of shape III at once. Both are left out of all lists and counts of this paper, which are for
+$a,b>5$.
+\end{remark}
+
+\section{The position \texorpdfstring{$\{5,181,184\}$}{\{5,181,184\}}}\label{sec:main}
+
+\begin{theorem}\label{thm:main}
+$\{5,181,184\}$ is a P position. Its Ap\'ery set with respect to 5 is $\{181,362,184,368\}$, so
+it has shape I with $a=181$, $b=184$ and $|a-b|=3$. It has genus $217$ and Frobenius number
+$363$.
+\end{theorem}
+
+\begin{proof}
+We have $184\equiv-181\pmod 5$ and $\tfrac23\le 184/181\le\tfrac32$; neither number lies in the
+semigroup generated by 5 and the other, because each is congruent to four times the other and smaller than it. Lemma \ref{lem:shapes}(i) gives the Ap\'ery set, and \eqref{eq:genus}
+gives $g=(180+360+180+365)/5=217$ and $F=368-5=363$.
+
+That the position is P is proved by a certificate, the file
+\begin{center}
+\file{\certfile}.
+\end{center}
+It lists 13,853 positions, one per line and in order of increasing genus from $\gen{2,3}$ to
+$\gen{5,181,184}$, with 1,469,323 replies. Each line gives a position by its least generating numbers in increasing
+order and, for every gap $x\ge2$ of that position, a reply $y$ (if a line gives no replies, the program
+searches for them itself). The program \file{five/verify.py} trusts nothing in the file. It keeps
+a position as the set of its elements below the bound 369, from which on every integer is a sum of 5,
+181 and 184, and computes $\gen{S,x}$ from the definition, as the set of all $s+jx$. For every
+line it checks that
+\begin{itemize}
+\item[\textup{(a)}] the listed numbers are at least 2 and increasing, none is a sum of the ones before it, and
+they generate a semigroup $S$ that contains
+5, 181 and 184, so that $S$ is a position;
+\item[\textup{(b)}] every gap $x\ge 2$ of $S$ has a reply $y$;
+\item[\textup{(c)}] each reply satisfies $y\ge2$ and $y\notin\gen{S,x}$, so that it is a move of
+$\gen{S,x}$;
+\item[\textup{(d)}] $\gen{S,x,y}$ is the position of an earlier line of the file.
+\end{itemize}
+Finally it checks that $\gen{5,181,184}$ is the position of one of the lines. The program
+accepts the file.
+
+It follows that the position of every line is P. Go through the lines in order and suppose
+this holds for all earlier lines. Let $S$ be the position of the current line. By (b), (c) and
+(d) every option $\gen{S,x}$ of $S$ has an option $\gen{S,x,y}$ that is the position of an
+earlier line, hence P; so every option of $S$ is N, and $S$ is P. The first line can only be
+$\gen{2,3}$, which has no moves.
+\end{proof}
+
+The check uses nothing but the definition of the game: no table of known positions, no Ap\'ery
+sets and no theorem. The check takes a few seconds. The file has 981,134 bytes and the SHA-256 hash
+\begin{center}
+\small\texttt{2e221731ba2b008431d8fc48f533d9c92f798589856885dc953abb31548cfa55}.
+\end{center}
+The certificate was written by \file{five/make\_certificate.py} from the output of
+\file{five/rule5.c}, with the least winning move as the reply to each move; how it was found
+plays no part in the proof. Independently of the
+certificate, the three programs \file{five/solve5.c}, \file{five/rule5.c} and \file{five/table5.c}, which
+use different methods and share no code apart from the definition of a checksum used to compare
+their results, all find $\gen{5,181,184}$ to be P.
+
+\begin{corollary}
+The answer to Guy's question 18 is no: in a P position $\{5,a,b\}$ of the form
+$\{5,a,2a,b,2b\}$ the difference $|a-b|$ need not be 1 or 2.
+\end{corollary}
+
+\begin{proposition}[confirmed by three independent programs]\label{prop:least}
+There are exactly $40$ P positions $\gen{5,a,b}$ of shape I with $5<a<b\le 202$, namely
+\begin{center}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llllllll}
+(7,8) & (17,18) & (22,23) & (39,41) & (42,43) & (44,46) & (49,51) & (52,53)\\
+(54,56) & (57,58) & (64,66) & (72,73) & (74,76) & (77,78) & (79,81) & (84,86)\\
+(87,88) & (89,91) & (92,93) & (94,96) & (97,98) & (107,108) & (114,116) & (117,118)\\
+(119,121) & (122,123) & (127,128) & (129,131) & (132,133) & (137,138) & (139,141) & (154,156)\\
+(159,161) & (162,163) & (172,173) & (174,176) & (177,178) & (181,184) & (187,188) & (192,193)
+\end{tabular}
+\end{center}
+with difference $1$ in $22$ cases, $2$ in $17$ cases and $3$ only for $(181,184)$. There is no P position of shape I with $a<181$ and $202<b\le 402$; since $b\le\tfrac32a$ in shape I,
+every P position of shape I with $a<181$ has difference $1$ or $2$.
+\end{proposition}
+
+This is a statement about finitely many positions, and its evidence is computational: the
+programs \file{five/solve5.c} (which works from the definition: it tries every move of every P position
+and finds for every N position a move to a P position),
+\file{five/rule5.c} (which uses Theorem \ref{thm:rule}) and \file{five/table5.c} (in which every
+P position marks the positions that can move to it) each determine the outcome of every
+position containing 5 whose Ap\'ery elements are at most 804, and their lists of P positions
+agree. A position of shape I has largest Ap\'ery element $2b$, so the range covers every shape I
+position with $b\le 402$, in particular every one with $a<181$, for which $b\le 270$. No
+certificate covers the positions found to be N.
+
+By the proposition, $\{5,181,184\}$ is the least P position of shape I with $|a-b|\ge 3$ in each
+of the following senses: least $b$; least $a$; least genus, since a smaller genus $3(a+b)/5-2$
+forces $a\le 180$; least Frobenius number $2b-5$. The genus is the number of legal moves plus
+one (the gap 1), and the Frobenius number is the largest legal move.
+
+The exception is not isolated in the computed range (data; two independent programs). In terms of \eqref{eq:residues}: up to $176$ the numbers in the classes of 1 and 4
+modulo 5 that have a shape I partner are paired as $(5k+4,5k+6)$, with difference 2. From 181
+to 951 they are paired as $(5k+1,5k+4)$ or $(5k+1,5k+9)$, with difference 3 or 8, and
+difference 2 occurs again from $(954,956)$ on. Of the $289$ shape I pairs found with
+$b\le1602$, $185$ have a difference other than 1 or 2 (Table \ref{tab:diff}).
+
+\section{An exact rule for positions containing 5}\label{sec:rule}
+
+The idea of the rule of this section is in \emph{Winning Ways}. Its Tables 1(a) to 1(d)
+\cite[pp.~588-589]{WW} list P positions $\{5,a,b,c,d\}$ by the least numbers of the four
+classes, and page 590 says how they were computed: in lexicographic order, entering the least
+number of the class that does not appear earlier in the same row, column or file, with an
+allowance for the repetitions that occur when a number is redundant. No proof is given there.
+The corresponding recipe for positions containing 4 is on pages 590-591; Boyers et al.\
+\cite{BBRWZ} state it as their Theorem 2 and use it in Theorems 3 and 5 to compute the winning
+move of $\{4,x\}$ and the outcome of every position containing 4, and Davis and OpenAI Codex
+\cite{SC} describe a greedy table of this kind for the P positions $\{4,a,b\}$ and compare it
+with direct recursion on positions.
+
+What this section adds for 5 is an exact statement with a complete proof. Rows, columns and
+files are the lines with three constant coordinates below. When a number becomes redundant the
+option lies on a line of another kind, and six kinds of line occur
+(Definition \ref{def:lines} and the table after Theorem \ref{thm:rule}). Lemma \ref{lem:line} shows that each line holds at most one P
+position, and Theorem \ref{thm:rule} says which lines matter for a given position: at most
+three for each class.
+
+Throughout this section $S$ is a position containing 5 with Ap\'ery tuple $(w_1,\dots,w_4)$, and
+$r$ is one of the classes $1,2,3,4$. Multiplication by $r$ permutes the classes, and we put
+\[
+u_i=w_{ir}\quad(i=0,1,2,3,4),\qquad\text{so } u_0=0,\ u_1=w_r .
+\]
+We call $(u_1,u_2,u_3,u_4)$ the Ap\'ery tuple of $S$ \emph{in the order of $r$}. The
+inequalities \eqref{eq:kunz} keep their form: $u_i+u_j\ge u_{i+j}$, indices modulo 5. The moves
+of $S$ in the class $r$ are the numbers $x\equiv r$ with $2\le x<u_1$.
+
+\begin{lemma}[move formula]\label{lem:move}
+Let $x$ be a move of $S$ in the class $r$. In the order of $r$, the Ap\'ery tuple
+$(v_1,v_2,v_3,v_4)$ of $\gen{S,x}$ is given by
+\[
+v_1=x,\qquad v_i=\min(u_i,\ v_{i-1}+x)\quad (i=2,3,4).
+\]
+Written out: $v_2=\min(u_2,2x)$, $v_3=\min(u_3,u_2+x,3x)$ and $v_4=\min(u_4,u_3+x,u_2+2x,4x)$.
+\end{lemma}
+
+\begin{proof}
+The elements of $\gen{S,x}$ are the numbers $s+tx$ with $s\in S$ and $t\in\N$. Such a number
+with $t=0$ lies in $S$, and with $t\ge1$ it is $x$ plus an element of $\gen{S,x}$. In the class
+$r$ the elements of the first kind are at least $u_1>x$ and those of the second kind are at
+least $x$, so $v_1=x$. In the class $ir$, $i\ge2$, the least element of the first kind is $u_i$,
+and the elements of the second kind are $x$ plus the elements of $\gen{S,x}$ in the class
+$(i-1)r$, the least of which is $v_{i-1}$.
+\end{proof}
+
+\begin{definition}[survivors, lines]\label{def:lines}
+Let $x$ be a move of $S$ in the class $r$ and $(v_1,\dots,v_4)$ as in Lemma \ref{lem:move}. The
+set of \emph{survivors} of the move is
+\[
+M(S,x)=\{\,i\in\{2,3,4\}: u_i\le v_{i-1}+x\,\},
+\]
+so that $v_i=u_i$ for $i\in M(S,x)$ and $v_i=v_{i-1}+x<u_i$ for the other $i\ge2$.
+
+Let $M$ be a non-empty subset of $\{2,3,4\}$ and let $c=(c_i)_{i\in M}$ be positive integers.
+The \emph{line} $L_r(M,c)$ is the set of all positions $T$ containing 5 whose Ap\'ery tuple
+$(v_1,\dots,v_4)$ in the order of $r$ satisfies
+\[
+v_i=c_i\ \text{ for } i\in M,\qquad v_i=v_{i-1}+v_1\ \text{ for } i\in\{2,3,4\}\setminus M .
+\]
+A member of a line is determined by its first coordinate $v_1$, the least element of the
+class $r$.
+\end{definition}
+
+If $M(S,x)$ is empty, then $\gen{S,x}$ has the tuple $(x,2x,3x,4x)$; this is $\gen{5,x}$, which is
+N by Lemma \ref{lem:two}. Otherwise $\gen{S,x}$ is the member with first coordinate $x$ of the
+line
+\begin{equation}\label{eq:lineof}
+\ell(S,x)=L_r\bigl(M,(u_i)_{i\in M}\bigr),\qquad M=M(S,x),
+\end{equation}
+which we call the \emph{line of the move}. It depends on $x$ only through $M(S,x)$.
+
+\begin{lemma}[line lemma]\label{lem:line}
+Let $T$ and $T'$ be members of one line $L_r(M,c)$, with first coordinates $x>x'$. Then $x'$ is
+a move of $T$ and $\gen{T,x'}=T'$. Consequently a line contains at most one P position.
+\end{lemma}
+
+\begin{proof}
+Let $(v_1,\dots,v_4)$ and $(v_1',\dots,v_4')$ be the tuples of $T$ and $T'$ in the order of $r$,
+so $v_1=x$ and $v_1'=x'$. Since $x'\equiv x$, $x'<x$, and $x'\ge2$ because $T'$ is a position,
+$x'$ is a move of $T$. By induction on $i$ we have $v_i'\le v_i$: for $i\in M$ both are $c_i$,
+and otherwise $v_i'=v_{i-1}'+x'\le v_{i-1}+x=v_i$.
+
+Let $(t_1,\dots,t_4)$ be the tuple of $\gen{T,x'}$. By Lemma \ref{lem:move}, $t_1=x'$ and
+$t_i=\min(v_i,\ t_{i-1}+x')$. We show $t_i=v_i'$ by induction on $i$; assume
+$t_{i-1}=v_{i-1}'$, so that $t_i=\min(v_i,\ v_{i-1}'+x')$. If $i\in M$, then $v_i=c_i=v_i'$, and
+$v_i'\le v_{i-1}'+v_1'$ is one of the inequalities \eqref{eq:kunz} for $T'$; so $t_i=c_i=v_i'$.
+If $i\notin M$, then $v_i=v_{i-1}+x>v_{i-1}'+x'=v_i'$, so $t_i=v_i'$.
+
+Thus $T'$ is an option of $T$, and the two cannot both be P.
+\end{proof}
+
+\begin{theorem}[the rule]\label{thm:rule}
+Let $S$ be a position containing 5.
+\begin{itemize}
+\item[\textup{(a)}] $S$ is N if and only if it has a move $x$ with $M(S,x)$ non-empty such that
+the line $\ell(S,x)$ contains a P position and the first coordinate of that P position, in the
+order of the class of $x$, is $x$.
+\item[\textup{(b)}] Fix a class $r$ and put
+\[
+\theta_2=\frac{u_2}{2},\qquad \theta_3=\max\Bigl(u_3-u_2,\ \frac{u_3}{3}\Bigr),\qquad
+\theta_4=\max\Bigl(u_4-u_3,\ \frac{u_4-u_2}{2},\ \frac{u_4}{4}\Bigr).
+\]
+For a move $x$ in the class $r$ we have $M(S,x)=\{i: x\ge\theta_i\}$. So as $x$ decreases the
+set $M(S,x)$ can only lose elements, and the moves of the class $r$ have at most three different
+lines.
+\end{itemize}
+Hence the outcome of $S$ is determined by its Ap\'ery tuple and by the P positions of at most
+twelve lines, at most three for each class: $S$ is N if and only if one of these lines has a P
+position whose first coordinate $x$ is a move of $S$ with that line as $\ell(S,x)$.
+\end{theorem}
+
+\begin{proof}
+(a) $S$ is N if and only if some option $\gen{S,x}$ is P. Options with $M(S,x)$ empty are N. Any
+other option is the member of $\ell(S,x)$ with first coordinate $x$, and by
+Lemma \ref{lem:line} it is P if and only if it is the P position of that line.
+
+(b) By the written-out form of Lemma \ref{lem:move}, $v_{i-1}+x$ is $2x$, $\min(u_2+x,3x)$ and
+$\min(u_3+x,u_2+2x,4x)$ for $i=2,3,4$, and $u_i\le v_{i-1}+x$ means that $u_i$ is at most each of
+the terms, that is $x\ge\theta_i$. A set that only loses elements takes at most three non-empty
+values. The last statement follows from (a), (b) and \eqref{eq:lineof}.
+\end{proof}
+
+The rule is a recursion, not a closed formula. A line decides $S$ only through a P position
+that is an option of $S$, and options have smaller genus; any other P position on a line of
+$S$, for instance $S$ itself, does not count. So the outcome of $S$ is determined by the
+outcomes of positions of smaller genus. What the rule saves is that these are looked up by
+lines and not by positions. The bound twelve is attained, for instance by
+$\gen{5,31,32,34,53}$, whose Ap\'ery tuple is $(31,32,53,34)$.
+
+The possible sets of survivors, with the form of the option in the order of $r$, are
+\begin{center}
+\begin{tabular}{ll@{\qquad\qquad}ll}
+\toprule
+$M$ & option & $M$ & option\\
+\midrule
+$\{2,3,4\}$ & $(x,\ u_2,\ u_3,\ u_4)$ & $\{3,4\}$ & $(x,\ 2x,\ u_3,\ u_4)$\\
+$\{2,3\}$ & $(x,\ u_2,\ u_3,\ u_3+x)$ & $\{3\}$ & $(x,\ 2x,\ u_3,\ u_3+x)$\\
+$\{2,4\}$ & $(x,\ u_2,\ u_2+x,\ u_4)$ & $\{4\}$ & $(x,\ 2x,\ 3x,\ u_4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+and the empty set. The set $\{2\}$ does not occur: it would give $u_2\le 2x$ and
+$u_4>v_3+x=u_2+2x$, hence $u_4>2u_2$, against \eqref{eq:kunz}.
+
+\begin{remark}[how the rule is used]\label{rem:use}
+Theorem \ref{thm:rule} turns the computation of outcomes into bookkeeping on lines. Process the
+positions containing 5 in any order in which options come before the positions they are options
+of, for instance by increasing genus. Keep for each line the first coordinate of its P position,
+once found. To decide a position, look up at most twelve lines; if it is P, record it on every
+line that contains it. No table of positions is needed. Lines with $M=\{2,3,4\}$ depend on
+three parameters and positions on four, so the memory needed for all positions with Ap\'ery
+elements up to a bound $B$ is of order $B^3$ instead of $B^4$. The program \file{five/rule5.c}
+works in this way. The program \file{five/solve5.c} does not use the rule.
+\end{remark}
+
+\begin{corollary}[the shapes are lines]\label{cor:lines}
+Let $a\ge2$ be prime to 5. Every position $\gen{5,a,b}$ of shape I is the member with first
+coordinate $b$ of the line $L_{-a}(\{3,4\},(2a,a))$, with tuple $(b,2b,2a,a)$ in the order of
+the class of $-a$. Every position $\gen{5,a,b}$ of shape III is the member $(b,3a,2a,a)$ of the
+line $L_{-a}(\{2,3,4\},(3a,2a,a))$. Every position $\gen{5,a,b}$ of shape II is the member
+$(b,a,a+b,2a)$ of the line $L_{3a}(\{2,4\},(a,2a))$, in the order of the class of $3a$. Every
+other member of these three lines is generated by 5 and one further number, and is N.
+\end{corollary}
+
+\begin{proof}
+The tuples are obtained by listing the Ap\'ery set in the order of the classes $-a$, $-2a$,
+$-3a$, $-4a$, respectively $3a$, $6a$, $9a$, $12a$. Conversely, the Ap\'ery set of a member of one of the lines is
+\[
+\{a,2a,b,2b\},\qquad \{a,2a,3a,b\}\qquad\text{or}\qquad \{a,2a,b,a+b\},
+\]
+and the member is generated by 5 and this set, so it is $\gen{5,a,b}$. If neither of $a,b$ lies in the semigroup generated by 5 and the
+other, this is a position of the corresponding shape by Definition \ref{def:shapes}. Otherwise
+it is $\gen{5,a}$ or $\gen{5,b}$, which is N by Lemma \ref{lem:two}. For example, the second line has the member
+$\gen{5,a}$, with tuple $(4a,3a,2a,a)$.
+\end{proof}
+
+So for a fixed $a$ each of the questions 15 to 19 asks where the P position of one line sits,
+or whether the line has one. The corollary gives a second proof that $a$ has at most one partner of shape I, at most one of
+shape III in which $a$ is the smaller number, and at most one of shape II in which $a$ is the
+number doubled. For a general position the rule involves lines with all six sets $M$; the
+questions single out three lines whose members are of the form $\gen{5,a,b}$.
+
+\section{Data on questions 15, 16, 17 and 19}\label{sec:data}
+
+Nothing in this section is proved. The numbers come from exhaustive computations and are copied
+from the file \file{five/data/counts.md}; \file{five/README.md} says how to reproduce them.
+
+For an integer $K$, the \emph{box} $K$ is the set of positions containing 5 with
+$w_r\le 5K+r$ for all $r$. By Lemma \ref{lem:move} an option of a member of the box is a
+member, so the outcomes of all positions in a box can be computed without leaving it. Three
+programs were used. \file{five/solve5.c} keeps a table of the box and works from the definition:
+it tries every move of every P position, and for every N position it finds a move to a P
+position. \file{five/rule5.c} applies Theorem \ref{thm:rule} as in
+Remark \ref{rem:use}. \file{five/table5.c} keeps one bit for each position and goes through
+the positions by increasing genus; every P position marks the positions that can move to it;
+it uses neither lines nor the rule. Apart from the definition of a checksum used to compare
+their results, the three share no code.
+Table \ref{tab:boxes} gives the sizes. The box $K$ contains
+a position of shape I when $2b\le 5K+4$, of shape II when $2a\le 5K+4$ and $a+b\le 5K+4$, and of
+shape III when $3a\le 5K+4$ and $b\le 5K+4$. Since $b\le\tfrac32a$, $b<3a$ and $b<4a$ in the three
+shapes, the box is certain to contain every partner of $a$ of shape I when $3a\le 5K+4$, and of
+shape II or III when $4a\le 5K+4$. A number has at most one partner in each residue class
+(Proposition \ref{prop:matching}), so a pair found in a box is final; what a box cannot show
+beyond these bounds is that a number has no such partner.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrrc}
+\toprule
+$K$ & Ap\'ery elements & positions & P positions & I & II & III & programs\\
+\midrule
+80 & $\le 404$ & 7,506,862 & 106,605 & 40 & 75 & 13 & 3\\
+160 & $\le 804$ & 115,744,409 & 833,702 & 86 & 171 & 20 & 3\\
+320 & $\le 1604$ & 1,817,728,782 & 6,712,402 & 163 & 373 & 27 & 3\\
+420 & $\le 2104$ & 5,370,254,050 & 15,095,012 & 203 & 509 & 39 & 3\\
+640 & $\le 3204$ & 28,813,142,969 & 52,975,296 & 289 & 777 & 47 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Boxes. The columns I, II, III count the P positions $\gen{5,a,b}$, $a,b>5$, of each
+shape found in the box (for shapes II and III this includes pairs with $4a>5K+4$); as everywhere in this paper,
+$\gen{2,3}$ and $\gen{4,5,11}$ are left out.
+The last column is the number of independent programs that computed the box and agree:
+all three for $K\le 420$, \file{rule5.c} and \file{table5.c} for $K=640$.}
+\label{tab:boxes}
+\end{table}
+
+\paragraph{Question 15 (shape I: does \texorpdfstring{$b/a$}{b/a} approach 1?).}
+Table \ref{tab:diff} sorts the P positions of shape I by $d=b-a$. By \eqref{eq:residues} the
+difference determines the class of $a$, and $d=5$ is impossible. Up to $b=1602$ the only
+differences are 1, 2, 3, 4, 6, 8 and 9, so $b/a\le 1+9/a$ there. The data are consistent with
+the answer yes. They do not show whether $b-a$ is bounded: the larger differences appear late
+(4 at $a=528$, 9 at $a=628$), and difference 7 has not occurred.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrrrrrl}
+\toprule
+$d$ & $a \bmod 5$ & $b\le202$ & $b\le402$ & $b\le802$ & $b\le1052$ & $b\le1602$ & first pair\\
+\midrule
+1 & 2 & 22 & 36 & 52 & 54 & 71 & (7,8)\\
+2 & 4 & 17 & 17 & 17 & 18 & 33 & (39,41)\\
+3 & 1 & 1 & 28 & 58 & 76 & 106 & (181,184)\\
+4 & 3 & 0 & 0 & 24 & 37 & 56 & (528,532)\\
+6 & 2 & 0 & 4 & 4 & 4 & 4 & (292,298)\\
+8 & 1 & 0 & 1 & 7 & 10 & 13 & (286,294)\\
+9 & 3 & 0 & 0 & 1 & 4 & 6 & (628,637)\\
+\midrule
+all & & 40 & 86 & 163 & 203 & 289 & \\
+\bottomrule
+\end{tabular}
+\caption{P positions $\gen{5,a,b}$ of shape I, $5<a<b$, by $d=b-a$: number of pairs with $b$ up
+to the given bound. Data. Columns up to $b\le1052$: three independent programs. Column
+$b\le1602$: two.}
+\label{tab:diff}
+\end{table}
+
+\paragraph{Question 16 (shape II: does \texorpdfstring{$b/a$}{b/a} approach 1?).}
+Here $a$ is the number whose double is in the Ap\'ery set and $b\equiv 3a$. Table \ref{tab:two}
+gives the ratio $b/a$ by ranges of $a$. The table is complete for $a\le 800$. For small $a$
+both signs of $b-a$ occur; for $701\le a\le 800$ all $53$ pairs have $b<a$, and $b/a$ lies
+between $0.947$ and $0.997$. For $a>800$ the box $K=640$ shows a pair only if $a+b\le 3204$, so
+the lower part of the table lists the pairs found and says nothing about numbers $a$ for which
+no pair was found. All $405$ pairs found with $801\le a\le 1600$ have $b<a$; their ratios lie
+between $0.93$ and $1$, and the mean of $a-b$ grows from about 23 to about 51. The mean of
+$b/a$ is near $0.972$ for $a$ from 401 to 1100 and lower in the rows after that. The data are
+consistent with the answer no, but they do not single out a limit, and they do not exclude
+that $b/a$ has no limit.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$a$ & pairs & mean $b/a$ & least $b/a$ & greatest $b/a$ & mean $b-a$ & pairs with $b>a$\\
+\midrule
+6-100 & 29 & 0.9752 & 0.7778 & 1.1250 & $-1.52$ & 12\\
+101-200 & 45 & 0.9792 & 0.8797 & 1.0496 & $-3.47$ & 15\\
+201-300 & 49 & 0.9794 & 0.9098 & 1.0617 & $-5.18$ & 10\\
+301-400 & 47 & 0.9772 & 0.9109 & 1.0357 & $-8.21$ & 9\\
+401-500 & 47 & 0.9725 & 0.9049 & 1.0450 & $-12.53$ & 8\\
+501-600 & 54 & 0.9719 & 0.9112 & 1.0077 & $-15.50$ & 1\\
+601-700 & 48 & 0.9725 & 0.9499 & 1.0031 & $-17.94$ & 1\\
+701-800 & 53 & 0.9719 & 0.9474 & 0.9962 & $-20.96$ & 0\\
+\midrule
+801-900 & 58 & 0.9725 & 0.9357 & 0.9988 & $-23.22$ & 0\\
+901-1000 & 47 & 0.9726 & 0.9455 & 0.9915 & $-26.04$ & 0\\
+1001-1100 & 53 & 0.9719 & 0.9464 & 0.9990 & $-29.42$ & 0\\
+1101-1200 & 49 & 0.9707 & 0.9401 & 0.9885 & $-33.76$ & 0\\
+1201-1300 & 52 & 0.9699 & 0.9319 & 0.9853 & $-37.60$ & 0\\
+1301-1400 & 50 & 0.9668 & 0.9326 & 0.9935 & $-44.92$ & 0\\
+1401-1500 & 47 & 0.9650 & 0.9446 & 0.9865 & $-50.85$ & 0\\
+1501-1600 & 49 & 0.9669 & 0.9431 & 0.9880 & $-51.31$ & 0\\
+\bottomrule
+\end{tabular}
+\caption{P positions $\gen{5,a,b}$ of shape II by ranges of $a$. Data, two
+independent programs. Above the rule the table is complete.
+Below the rule it lists the pairs found with $a+b\le 3204$; there the last column counts only
+pairs with $b\le 3204-a$.}
+\label{tab:two}
+\end{table}
+
+\paragraph{Questions 17 and 19 (shape III: does \texorpdfstring{$b/a$}{b/a} approach 3, and are there infinitely
+many?).}
+The P positions of shape III with $5<a\le 800$ are the following $41$ pairs $(a,b)$:
+\begin{center}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llllllll}
+(6,19) & (9,31) & (12,33) & (13,37) & (21,69) & (24,71) & (32,103) & (34,101)\\
+(36,109) & (67,218) & (82,268) & (102,328) & (113,357) & (136,444) & (142,478) & (143,472)\\
+(166,539) & (169,551) & (183,617) & (246,794) & (247,813) & (266,864) & (374,1231) & (393,1277)\\
+(403,1317) & (442,1458) & (448,1462) & (499,1636) & (502,1628) & (513,1667) & (541,1789) & (549,1811)\\
+(562,1838) & (567,1863) & (592,1928) & (596,1954) & (621,2054) & (622,2038) & (632,2078) & (713,2347)\\
+(714,2321)
+\end{tabular}
+\end{center}
+The list is complete for $a\le 800$ on the evidence of two independent programs. Beyond the complete range the box $K=640$ also contains $(843,2752)$,
+$(899,2946)$, $(931,3039)$, $(939,3076)$, $(948,3097)$ and $(961,3139)$.
+
+For question 17: among the pairs with $a\ge 67$ the ratio $b/a$ lies between $3.159$ and
+$3.372$, and among the $28$ pairs with $a\ge 246$ listed above (including those beyond the
+complete range) it lies between $3.227$ and $3.308$, with mean $3.273$. No pair with $a>36$
+has $b/a<3.15$. The data are consistent with the answer no: the ratio appears to stay near
+$3.27$, not near 3. We have no explanation for this number.
+
+For question 19: the numbers of pairs with $a$ in the eight ranges $6$-$100$, $101$-$200$,
+\dots, $701$-$800$ are $11$, $8$, $3$, $2$, $4$, $8$, $3$, $2$. The pairs do not visibly thin
+out, and the data are consistent with the answer yes. By Proposition \ref{prop:matching}(c),
+a shape III partner $b>3a$ of $a$ excludes most other partners of $a$; in all pairs listed
+with $a\ge 21$ except $(24,71)$ and $(34,101)$ one has $b>3a$.
+
+\section{What is proved and what stays open}\label{sec:open}
+
+\paragraph{Proved in this paper.} Every numbered lemma and corollary, Proposition
+\ref{prop:matching}, the small cases of Remark \ref{rem:small} and Theorem \ref{thm:rule} have
+complete proofs in the text. Theorem \ref{thm:main} is proved by a
+certificate that the program \file{five/verify.py} checks from the definition of the game.
+
+\paragraph{Confirmed by independent programs.} Proposition \ref{prop:least} (three programs)
+and all tables, lists and numbers of Section \ref{sec:data} (three programs for the
+boxes up to $K=420$, two for $K=640$). None of this is proved: no certificate covers the positions found to be N.
+
+\paragraph{Open.}
+\begin{enumerate}
+
+\item Questions 15, 16, 17 and 19. The data are consistent with the answers yes, no,
+no and yes; see Section \ref{sec:data}.
+\item Is the difference $b-a$ bounded on the P positions of shape I? Does the difference 7
+occur?
+\item Shape I pairs with difference 2 stop at $(174,176)$ and return at $(954,956)$. Is there a
+description of the ranges in which each difference occurs?
+\item Does $b/a$ converge on the P positions of shape III, and if so to which number?
+
+\end{enumerate}
+
+\paragraph{Related work.} For positions containing 4, see \cite{Sich,EHPT,EH,BBRWZ} besides
+the sources named in Section \ref{sec:rule}.
+
+\begin{thebibliography}{99}
+
+\bibitem{WW}
+E. R. Berlekamp, J. H. Conway, and R. K. Guy, \emph{Winning Ways for Your Mathematical Plays},
+vol. 2, Academic Press, London, 1982, Chapter 18, pp. 586-590 and 602. Second edition: A K Peters, 2003, where the section \emph{5-Pairs} is on p. 635 of vol. 3.
+
+\bibitem{BBRWZ}
+M. Boyers, N. Burton, J. Rushall, J. Warner, and T. Zurick, On winning strategies in Sylver
+coinage when 4 has been chosen, \emph{Integers} \textbf{24} (2024), \#G2.
+
+\bibitem{EH}
+R. Eaton and K. Herzinger, A further investigation of positions in Sylver coinage for which four
+has been chosen, \emph{Integers} \textbf{23} (2023), \#G2.
+
+\bibitem{EHPT}
+R. Eaton, K. Herzinger, I. Pierce, and J. Thompson, Numerical semigroups and the game of Sylver
+coinage, \emph{Amer. Math. Monthly} \textbf{127} (2020), no. 8, 706-715.
+
+\bibitem{Guy}
+R. K. Guy, Twenty questions concerning Conway's Sylver coinage, \emph{Amer. Math. Monthly}
+\textbf{83} (1976), no. 8, 634-637.
+
+\bibitem{Hughes}
+T. B. Hughes, Mod-4 Kunz slices, Boyers Proposition 8(5) repair, and crossover in Conway's
+Sylver coinage, preprint, edition of December 11, 2026,
+\url{https://mathdiscoveries.org/results/sylver-coinage-openings},
+doi:10.5281/zenodo.24756933.
+
+\bibitem{repo}
+D. Ireland, \emph{Sylver coinage results}, programs, certificates and data,
+\url{https://github.com/dylanireland/sylver-coinage-results}, 2026.
+
+\bibitem{Kunz}
+E. Kunz, \emph{\"Uber die Klassifikation numerischer Halbgruppen}, Regensburger Mathematische
+Schriften 11, Universit\"at Regensburg, 1987.
+
+\bibitem{RGS}
+J. C. Rosales and P. A. Garc\'ia-S\'anchez, \emph{Numerical Semigroups}, Developments in
+Mathematics 20, Springer, New York, 2009.
+
+\bibitem{Sich}
+G. Sicherman, Theory and practice of Sylver coinage, \emph{Integers} \textbf{2} (2002), \#G2.
+
+\bibitem{Smn}
+G. Sicherman, \emph{$\{m,n\}$ Positions in Sylver Coinage}, web page,
+\url{https://sicherman.net/sylver/mnlist.html}, last updated September 24, 2020; read in
+December 2026.
+
+\bibitem{SC}
+C. Davis and OpenAI Codex, Necessary bounds for a 4-pair limit in Sylver Coinage, in
+\emph{Solved conjectures in combinatorics and number theory}, public repository,
+\url{https://github.com/1337isnot1337/solved-conjectures}, branch \texttt{research}, directory
+\texttt{research/sylver-coinage-four-pairs} (file \texttt{checks.md}), commit
+\texttt{3158db9ac}, December 12, 2026; tracking issue 1852.
+
+\bibitem{S20q}
+G. Sicherman, \emph{Guy's Twenty Questions in Sylver Coinage}, web page,
+\url{https://sicherman.net/sylver/20q.html}, status of the questions as of February 7, 2001;
+read in December 2026.
+
+\end{thebibliography}
+
+\end{document}

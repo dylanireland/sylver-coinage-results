@@ -1,0 +1,2 @@
+{16,35,40,116} P
+  half [8,20,35,58], least odd number 35; 13662 halves, 132282498 positions, 6245973 P

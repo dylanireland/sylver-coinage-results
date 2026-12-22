@@ -1,0 +1,17 @@
+# One line for each run: the program, the box K, the number of positions in the box, the number of
+# P positions, and a checksum of all P positions. solve5 and rule5 print this on the error stream,
+# table5 prints it in its table.
+solve5 K 80: 7506862 positions, 106605 P positions, checksum ff6ba15e869c06e3
+table5 K 80: 7506862 positions, 106605 P positions, checksum ff6ba15e869c06e3
+rule5 K 80: 7506862 positions, 106605 P positions, checksum ff6ba15e869c06e3
+solve5 K 160: 115744409 positions, 833702 P positions, checksum 1126b251ee58a5d3
+table5 K 160: 115744409 positions, 833702 P positions, checksum 1126b251ee58a5d3
+rule5 K 160: 115744409 positions, 833702 P positions, checksum 1126b251ee58a5d3
+solve5 K 320: 1817728782 positions, 6712402 P positions, checksum c2bfdd652d7e915d
+table5 K 320: 1817728782 positions, 6712402 P positions, checksum c2bfdd652d7e915d
+rule5 K 320: 1817728782 positions, 6712402 P positions, checksum c2bfdd652d7e915d
+solve5 K 420: 5370254050 positions, 15095012 P positions, checksum 5b596fb4aaef5ada
+table5 K 420: 5370254050 positions, 15095012 P positions, checksum 5b596fb4aaef5ada
+rule5 K 420: 5370254050 positions, 15095012 P positions, checksum 5b596fb4aaef5ada
+table5 K 640: 28813142969 positions, 52975296 P positions, checksum 84af153c1239d7ed
+rule5 K 640: 28813142969 positions, 52975296 P positions, checksum 84af153c1239d7ed

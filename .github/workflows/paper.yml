@@ -1,0 +1,28 @@
+name: build the paper
+
+on:
+  push:
+    paths:
+      - "paper/**"
+      - ".github/workflows/paper.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: paper
+          root_file: positions-with-five.tex
+      - uses: actions/upload-artifact@v7
+        with:
+          name: positions-with-five
+          path: |
+            paper/positions-with-five.pdf
+            paper/positions-with-five.log

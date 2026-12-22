@@ -1,0 +1,2 @@
+{16,33,40,102} P
+  half [8,20,33,51], least odd number 33; 9744 halves, 78207017 positions, 3790105 P

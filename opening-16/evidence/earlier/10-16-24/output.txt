@@ -1,0 +1,13 @@
+{10,16,24} P (odd numbers to 49)
+  half [5,8,12], largest gap 19, 10 gaps, symmetric; 26 halves, 8370 positions, 822 P
+  no odd move wins
+  2 [2] N by 3
+  4 [4,10] N by 6 (even)
+  6 [6,10] N by 4 (even)
+  8 [8,10] N by 22 (even)
+  12 [10,12,16] N by 31
+  14 [10,14,16] N by 11
+  18 [10,16,18,24] N by 11
+  22 [10,16,22,24] N by 33
+  28 [10,16,24,28] N by 5
+  38 [10,16,24,38] N by 47

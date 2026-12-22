@@ -1,0 +1,15 @@
+{"position": "{8,14}", "outcome": "P", "layers_to": 33, "halves": 17, "states": 2069, "p_states": 253,
+ "proof": [
+  {"position": [8,14], "outcome": "P", "by": "every move N"},
+  {"position": [8,14,34], "outcome": "N", "by": "27"},
+  {"position": [8,14,26], "outcome": "N", "by": "17"},
+  {"position": [8,14,20], "outcome": "N", "by": "9"},
+  {"position": [8,14,18], "outcome": "N", "by": "25"},
+  {"position": [8,12,14], "outcome": "N", "by": "10"},
+  {"position": [8,10,12,14], "outcome": "P", "by": "published"},
+  {"position": [8,10,14], "outcome": "N", "by": "19"},
+  {"position": [6,8], "outcome": "N", "by": "4"},
+  {"position": [4,6], "outcome": "P", "by": "every move N"},
+  {"position": [4,14], "outcome": "N", "by": "6"},
+  {"position": [2], "outcome": "N", "by": "3"}
+ ]}

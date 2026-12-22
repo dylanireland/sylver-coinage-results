@@ -1,0 +1,2 @@
+{16,21,40,94} P
+  half [8,20,21,47], least odd number 21; 2806 halves, 2492905 positions, 168783 P
