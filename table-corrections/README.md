@@ -18,11 +18,12 @@ and ten more can be given one more winning move. No earlier report of these corr
 | table | entries | confirmed exactly as listed | wrong | a winning move is missing | left open here |
 |---|---|---|---|---|---|
 | Very long positions | 82 | 67 | 3 | 10 | 2 |
-| P positions | 264 | 261 | 1 | | 2 |
+| P positions | 264 | 260 | 1 | | 3 |
 
-Nothing speaks against the two P positions left open here. {8,12} is well known but outside the reach of
-the two programs. For {20,22,24,26,28,36} the check found no odd winning move below 4,000,000 and a reply to every
-even move, but it did not find the repetition that would prove that none comes later.
+Nothing speaks against the three P positions left open here. {8,12} is well known but outside the reach of
+the two programs. For {20,22,24,26,28,36} the check found no odd winning move below 4,000,000 and a reply
+to every even move, but not the repetition that would prove that no winning move comes later. For
+{18,24,30,51,57} the answer hangs on one move, 63, for which no winning reply is known here yet.
 [confirmed_entries.md](confirmed_entries.md) says which entries are confirmed and how.
 
 ## The words and the notation
@@ -116,7 +117,7 @@ odd move wins, but the lists may or may not be complete.
   checked with `solve.c`, except that 4 loses to 6 and 8 loses to 86 because {4,6} and {8,12,82,86} are in
   the table of P positions.
 - 897767 in {8,34,38}, and that no other odd move wins there: one program in this folder, `scan.c`. It is
-  far beyond the reach of `solve.c`. An older program that is not in this repository also finds 897767
+  far beyond the reach of `solve.c`. Two older programs that are not in this repository also find 897767
   as the least odd winning move.
 - 52 and 2353 are the only winning moves in {10,36,62,68}: that both win is confirmed as above, that
   nothing else does by `scan.c` alone.
@@ -172,7 +173,7 @@ one thread of a desktop computer.
 - `results/verylong.txt`: the output of `scan.c` for all 82 rows of the table of very long positions (40
   minutes to repeat).
 - `results/ppos.txt`: the same for the 251 positions with g = 2 in the table of P positions (1.5 hours).
-- `results/threes.txt`: winning replies for the 12 positions with g = 3, checked by `solve.c`.
+- `results/threes.txt`: winning replies for positions with g = 3, checked by `solve.c`.
 - `recheck.sh`: repeats the commands in any of these files and compares.
 - `confirmed_entries.md`: which entries are confirmed.
 
