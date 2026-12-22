@@ -1,6 +1,8 @@
 # Sylver coinage after the opening 4
 
-Two small sets of computed data that add to work published by others. They are not peer reviewed.
+By Dylan Ireland, December 2026. Not peer reviewed.
+
+Two small sets of computed data that add to work published by others.
 
 ## The game
 
@@ -25,7 +27,10 @@ of 1996 [3] has those for k = 4 to 16. In 1991 he calls the larger ones conjectu
 is found. In December 2026 the project solved-conjectures [4] proved that every whole number is the
 value of a position one move after {4}, so that the value of {4} is at least omega + 1. It also gave
 a finite test for each single k, proved that the test is right, and used it to prove the values for
-k = 0 to 11.
+k = 0 to 11. A
+[comment of 14 December 2026](https://github.com/1337isnot1337/solved-conjectures/issues/1869#issuecomment-7716627996)
+in the same project reports a trial calculation up to k = 130 that looks at the first 560 rows only.
+It prints no values and claims none.
 
 What is added. The same test, run with a new program, proves the values for k = 12 to 32:
 
@@ -62,10 +67,11 @@ k = 12 to 20, 110,880 for k = 21 to 23, 1,441,440 for k = 24 to 30, and 2,882,88
 
 What was known. For every odd q > 3 there is exactly one odd number x for which {4, q, x} is a P
 position (Boyers, Burton, Rushall, Warner and Zurick [5], Propositions 6 and 7). If x > q and
-q > 7, then 2q < x < 3q; this inequality of Conway was proved in full in Lean in the project
-atlas-lean [6]. The partners are found with Conway's table rule from Winning Ways, proved in [5] and
-written out in [7]. The rule is not new here. For question 14, [5] reports ratios near 2.56. The
-authors of [7] prove that a limit would have to lie between 2.4748 and 2.88, and report in their
+q > 7, then 2q < x < 3q; this inequality of Conway was proved in full in the project atlas-lean [6],
+in Lean (a program that checks proofs). The partners are found with Conway's table rule from Winning
+Ways, proved in [5] and written out in [7]. The rule is not new here. For question 14, [5] reports
+ratios near 2.56. The authors of [7] prove that a limit would have to lie between 2.4748 and 2.88,
+and report in their
 [issue 1852](https://github.com/1337isnot1337/solved-conjectures/issues/1852) that the ratios lie
 between 2.57135 and 2.57223 for q from about 20,000 to 40,000.
 
@@ -100,12 +106,14 @@ Times and memory are for one thread of a desktop computer (Ryzen 7 5800X).
 | `cc -O2 -o lines lines.c` | builds the second program for section 1 | | |
 | `./lines 32 55` | the values for k = 0 to 32 again | 10 minutes | 0.02 GB |
 | `cc -O2 -o pairs pairs.c` | builds the program for section 2 | | |
-| `./pairs 100000 > pairs.tsv` | the list of pairs | 1 minute | 0.15 GB |
+| `./pairs 100000` | prints the list of pairs | 1 minute | 0.15 GB |
 
 The two arguments of `values` are k and a bound for the values that are followed exactly; the value
 in the table is the least bound that works. This prints all of `values.tsv` in about half an hour:
 
     cut -f1,3 values.tsv | while read k v; do ./values $k $v; done
+
+To compare the pairs with the file: `./pairs 100000 | cmp - pairs.tsv`.
 
 `values` and `lines` first compute the values in the first rows from all moves one after another and
 stop if these differ from the rows they go on with. The error stream of each program shows the

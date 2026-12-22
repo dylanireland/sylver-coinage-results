@@ -3,14 +3,17 @@
 By Dylan Ireland, December 2026. Not peer reviewed.
 
 Who wins Sylver coinage if the first player opens with 16? John Conway's question is still open. The
-results here settle three more replies to 16 and eleven more answers to the reply 40. They extend the
-public record kept by Rudi Cilibrasi, and they use a method of Shifan Zhang.
+results here settle three more replies to 16 and eight more answers to the reply 40; three further
+answers rest on one program only. They extend the public record kept by Rudi Cilibrasi, and they use a
+method of Shifan Zhang.
 
 The results are computations, and the program is here. For {16,44,106}, {16,36,74} and {16,40,76,98}
-there is a proof file that another short program checks completely. For {16,40,76,106}, {16,40,76,110},
-{16,40,84,98}, {16,40,90,100} and {16,40,90,108} the replies to the odd moves are not in the folder yet,
-so only the even moves can be checked in this way. Four P positions from the literature are used, and
-they are proved again here from the rules of the game, so nothing has to be taken from a citation.
+there is a proof file. Another short program checks its logic and reduces the claim to a list of finite
+positions (430, 155 and 300 of them) that must be P positions. It can solve the small ones again; for
+the large ones the claim rests on the search itself. For {16,40,76,106}, {16,40,76,110}, {16,40,84,98},
+{16,40,90,100} and {16,40,90,108} the replies to the odd moves are not in the folder yet, so only the
+even moves can be checked in this way. Four P positions from the literature are used, and they are
+proved again here from the rules of the game, so nothing has to be taken from a citation.
 
 ## The words used here
 
@@ -74,8 +77,9 @@ bound for odd moves, the run time and what the result depends on.
 - An exhaustive computation. No outcome is an estimate, and no position is called P because a search
   gave up.
 - Four P positions from the literature: {8,10,22}, {8,10,12,14}, {8,12,18,22} and {8,12,26,30}. Program
-  B takes them as known. `src/long_positions.py` proves all four again from the rules, in a few
-  seconds, so nothing here has to rest on a citation. Program A works them out by itself.
+  B takes them as known. `src/long_positions.py`, with Lemma 5 of [method.md](method.md), proves all four
+  again from the rules, in a few seconds, so nothing here has to rest on a citation. Program A works them
+  out by itself.
 
 | result | positions from the literature it uses |
 | --- | --- |
@@ -86,13 +90,15 @@ bound for odd moves, the run time and what the result depends on.
 
 ## The two programs, A and B
 
-Program B is [src/solve16.c](src/solve16.c). It keeps the P positions in exact tables and works out a
-random sample of positions a second time straight from the rules. It was first written in C++. The C
-version here writes the same proof files as the C++ version, byte for byte.
+Program B is [src/solve16.c](src/solve16.c). It keeps the P positions in exact tables. With the option
+`--audit n` it also works out about one position in n, chosen at random, a second time straight from the
+rules, and stops if the two answers differ; the runs reported here used it. The program was first written
+in C++. The C version here writes the same proof files as the C++ version, byte for byte.
 
 Program A is not in this repository. It is a C++ program that stores one bit for every position. For
 {16,44,106}, {16,40,76,106}, {16,40,92,114} and {16,40,92,122} its main loop ran on a graphics card. It
-skips positions that are N by Hutchings's theorem on enders; program B works them out like the others.
+skips the positions called enders, in which every move puts the largest remaining number out of play.
+They are N by a theorem of Hutchings. Program B works them out like the others.
 
 The two programs share no code. They were written for the same project, and they use the same
 description of a position (Lemma 1 in [method.md](method.md)). So their agreement guards against
@@ -104,8 +110,10 @@ position layer by layer, one layer for each least odd number, are Shifan Zhang's
 [preprint and programs](https://github.com/Winston6399/sylver-coinage-16-42-70) of December 7, 2026.
 Program A was written after reading them. No code was copied.
 
-How closely the programs agree is shown in [evidence/README.md](evidence/README.md): they count the same
-number of P positions along the way, and they give every position in the proof files the same outcome.
+How closely the programs agree is shown in [evidence/README.md](evidence/README.md). They count the same
+number of P positions along the way wherever both runs started from the same position, and they agree on
+every position that is both in the proof files and in the saved tables of program A. For {16,44,106} and
+{16,40,76,106} that is every position in the proof file, for the others a part.
 
 ## What was known before
 
@@ -162,8 +170,10 @@ does not matter. The search stops at the odd number 2049 unless told otherwise; 
     python3 check_proof.py proof.json odd.csv
     python3 long_positions.py
 
-The first command checks the logic of the proof file without trusting the program. The second proves the
-four positions from the literature. Both need Python 3 only.
+The first command checks the logic of the proof file without trusting the program. The second finds the
+exact repeats that prove the four positions from the literature, by Lemma 5 of [method.md](method.md). Both
+need Python 3 only. To repeat the random recomputations as well, add `--audit 3000000` to the solve16
+command.
 
 These are the times on an 8-core desktop processor that was doing other work as well, so a quiet machine
 is faster:
@@ -178,9 +188,9 @@ is faster:
 | {16,36,74} | 2,480,842,949 | 4 | 2 min | 0.2 GB |
 | {16,38,72} | 2,976,653,692 | 4 | 2 min | 0.3 GB |
 | {16,40,60,82} | 4,279,533,937 | 4 | 2 min | 0.4 GB |
-| {16,40,68,74} | 4,397,735,670 | 2 | 9 min | 0.4 GB |
-| {16,40,68,86} | 8,207,564,425 | 2 | 15 min | 0.6 GB |
-| {16,42,70} | 8,748,075,644 | 2 | 7 min | 0.6 GB |
+| {16,40,68,74} | 4,397,735,670 | 4 | 2 min | 0.4 GB |
+| {16,40,68,86} | 8,207,564,425 | 4 | 4 min | 0.6 GB |
+| {16,42,70} | 8,748,075,644 | 4 | 4 min | 0.6 GB |
 | {16,40,76,98} | 22,172,673,921 | 4 | 16 min | 1.3 GB |
 | {16,40,84,98} | 32,123,168,555 | 2 | 64 min | 1.8 GB |
 | {16,40,76,106} | 36,389,498,274 | 4 | 18 min | 1.6 GB |

@@ -152,8 +152,8 @@ also Sicherman's [page on enders](https://sicherman.net/sylver/enders.html)) and
 
     sh recheck.sh results/corrections.txt
 
-runs all the commands behind the corrections again and compares the output with the file. The times are for
-one thread of a desktop computer.
+runs all the commands behind the corrections again and compares the output with the file. That takes about
+20 minutes, and 4.7 GB of memory for the largest one. The times are for one thread of a desktop computer.
 
 | command | what it settles | size | time | memory |
 |---|---|---|---|---|
@@ -172,8 +172,9 @@ one thread of a desktop computer.
 - `results/corrections.txt`: the commands behind the corrections, each with its output.
 - `results/verylong.txt`: the output of `scan.c` for all 82 rows of the table of very long positions (40
   minutes to repeat).
-- `results/ppos.txt`: the same for the 251 positions with g = 2 in the table of P positions (1.5 hours).
-- `results/threes.txt`: winning replies for positions with g = 3, checked by `solve.c`.
+- `results/ppos.txt`: the same for the 251 positions with g = 2 in the table of P positions (under 2
+  hours).
+- `results/threes.txt`: winning replies for positions with g = 3, checked by `solve.c` (a minute).
 - `recheck.sh`: repeats the commands in any of these files and compares.
 - `confirmed_entries.md`: which entries are confirmed.
 

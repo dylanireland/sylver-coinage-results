@@ -26,11 +26,11 @@ position,outcome,winning_reply,settles,programs,bound_for_odd_moves,searched_to,
 16 40 122,N,92,,A,,,,,,16 40 92 122,new
 16 28 50,P,,the reply 50 to 16 loses,A and B,59,465,4,4,101724764,8 10 12 14; 8 12 18 22,earlier work: Cilibrasi (by one search program)
 16 38 72,P,,the replies 38 and 72 to 16 lose,A and B,85,369,132,4,2976653692,8 10 12 14; 8 12 18 22,earlier work: Cilibrasi (by one search program); Zhang (two programs)
-16 42 70,P,,the replies 42 and 70 to 16 lose,A and B,97,561,406,2,8748075644,8 10 12 14,earlier work: Zhang (two programs)
+16 42 70,P,,the replies 42 and 70 to 16 lose,A and B,97,561,261,4,8748075644,8 10 12 14,earlier work: Zhang (two programs)
 16 40 52 54,P,,the answers 52 and 54 to 40 lose,A and B,65,305,14,4,407903625,8 10 12 14; 8 10 22; 8 12 26 30,earlier work: Cilibrasi (by one search program); Zhang (two programs)
 16 40 61 62,P,,the answer 62 to 40 loses,A and B,finitely many moves,,52,4,1072233850,,earlier work: Cilibrasi (by one search program)
 16 40 60 82,P,,the answers 60 and 82 to 40 lose,A and B,83,513,141,4,4279533937,8 10 12 14; 8 10 22; 8 12 26 30,earlier work: Cilibrasi (by one search program); Zhang
 16 40 44 66,P,,the answer 66 to 40 loses,A and B,67,465,19,4,573778376,8 10 12 14,earlier work: Cilibrasi (by one search program)
-16 40 68 74,P,,the answers 68 and 74 to 40 lose,A and B,83,401,535,2,4397735670,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,"earlier work: 68: Zhang; 74: Cilibrasi (by one search program), with 107"
-16 40 68 86,P,,the answers 68 and 86 to 40 lose,A and B,89,657,890,2,8207564425,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,earlier work: Zhang (two programs)
+16 40 68 74,P,,the answers 68 and 74 to 40 lose,A and B,83,401,138,4,4397735670,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,"earlier work: 68: Zhang; 74: Cilibrasi (by one search program), with 107"
+16 40 68 86,P,,the answers 68 and 86 to 40 lose,A and B,89,657,252,4,8207564425,8 10 12 14; 8 10 22; 8 12 18 22; 8 12 26 30,earlier work: Zhang (two programs)
 16 35 40 116,P,,the answer 116 to 40 loses,A and B,finitely many moves,,8,4,132282498,,earlier work: Cilibrasi (by one search program); Zhang (certificate)

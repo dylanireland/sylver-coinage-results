@@ -17,9 +17,10 @@
    Build:   cc -O2 -o solve solve.c
    Use:     ./solve 10 18 24 39                    the winning moves of {10,18,24,39}
             ./solve -r 10 18 24 39                 also the least winning reply to each losing move
-            ./solve -s 9443 12 16 20 82 90         for a position whose numbers have a common divisor
-                                                   g > 1: the winning moves up to 9443 that have no
-                                                   divisor above 1 in common with g
+            ./solve -s 700 8 34 36 62              for a position whose numbers have a common divisor
+                                                   g > 1: the winning moves up to 700 that have no
+                                                   divisor above 1 in common with g (647 and 669).
+                                                   Time and memory grow quickly with the limit
    Limits:  the least number is at most 24, and every sum it needs is below 65000.
    Memory:  2m bytes for each table entry; the table is between 40 and 80 percent full. */
 

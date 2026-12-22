@@ -9,13 +9,13 @@ lemmas are in [../method.md](../method.md), and programs A and B are described i
 | proof.json | the proof file that program B, [src/solve16.c](../src/solve16.c), writes; explained below |
 | odd.csv | for each P position in the proof file and each odd move that needs an answer, a winning reply |
 | output.txt | what program B prints; the numbers do not change from run to run |
-| program-a.csv | what program A found for the same positions, as far as its saved tables contain them |
+| program-a.csv | what program A found for the same positions, as far as its saved tables contain them: the outcome, the least odd winning move, the even winning moves, and all odd winning moves up to the end of its search |
 
 {16,40,90,111} has finitely many moves, so it has no proof file. It has no folder yet either: only the C++
 version of program B has been run on it so far.
-For {16,40,84,98}, {16,40,90,100}, {16,40,76,110}, {16,40,90,108}, {16,40,76,106}, {16,42,70},
-{16,40,68,74} and {16,40,68,86} only the C++ version of program B has been run so far. The proof file is
-from that run, and odd.csv and output.txt are not there yet.
+For {16,40,84,98}, {16,40,90,100}, {16,40,76,110}, {16,40,90,108} and {16,40,76,106} only the C++
+version of program B has been run so far. The proof file is from that run, and odd.csv and output.txt
+are not there yet.
 Positions with an odd number, such as {16,40,61,62} in the folder earlier, have no proof file either.
 [answers-to-40.csv](answers-to-40.csv) lists one refutation of every even answer to 40 up to 122, except
 118, with its first public source.
@@ -202,7 +202,8 @@ named.
 Both programs go through the odd numbers t = 3, 5, 7, ... and count the P positions they find. The table
 has the counts after t = 33, 65 and 97 for the runs that started from the same position. They are the same
 in both programs. The comparison stops at the largest gap of the half, because after that program B leaves
-out positions that no longer matter.
+out positions that no longer matter. Program A is not in this repository, so only one side can be repeated:
+program B prints these counts on standard error while it runs.
 
 | position | P positions up to 33 | up to 65 | up to 97 |
 | --- | ---: | ---: | ---: |
@@ -216,7 +217,8 @@ out positions that no longer matter.
 | {16,38,72} | 2,897,006 | 29,653,410 |  |
 | {16,42,70} | 4,190,259 | 55,557,469 | 112,792,329 |
 
-The saved tables of program A were compared with the proof files of program B, position by position.
+The saved tables of program A, in the files program-a.csv, were compared with the proof files of program B,
+position by position.
 "Same reply" counts the N positions with an odd reply in the proof file for which program A has the same
 number as the least odd winning move.
 
@@ -235,8 +237,10 @@ number as the least odd winning move.
 | {16,42,70} | 222 | 50 | 50 | 44 of 44 |
 
 For 30 of the 40 odd moves from {16,44,106}, program A's tables also contain an even winning
-reply, and they contain all 19 even replies in the table of odd moves above. For the other odd moves only odd
-replies win, and those are not in its saved tables; program A reports that no odd move wins.
+reply, and they contain all 19 even replies in the table of odd moves above: an even reply 2g to the
+odd move v wins exactly when v is in the list of odd winning moves of the position after 2g. For the other
+odd moves only odd replies win, and those are not in its saved tables; program A reports that no odd move
+wins.
 
-In the runs for the positions in this table, program B worked out 103,358 positions a second time straight
+In the runs for the positions in this table, program B worked out 103,383 positions a second time straight
 from the rules, chosen at random. All agreed.

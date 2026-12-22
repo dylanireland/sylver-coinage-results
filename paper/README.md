@@ -25,7 +25,8 @@ What it shows, for a general reader:
 8. Data on Guy's questions 15, 16, 17 and 19, which stay open: for b up to 1602 the differences
    in question 18's shape are 1, 2, 3, 4, 6, 8 and 9. Confirmed by 2 independent programs
    (`five/rule5.c`, `five/table5.c`).
-9. Every number in the paper is taken from `five/data/counts.md`.
+9. The tables are copied from `five/data/counts.md`; the other numbers follow from the lists of
+   pairs in `five/data/`.
 
 ## Building the PDF
 

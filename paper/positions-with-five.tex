@@ -2,6 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={Positions containing 5 in Sylver coinage}, pdfauthor={Dylan Ireland}}
 
 \setlength{\textwidth}{6.3in}
 \setlength{\oddsidemargin}{0.1in}
@@ -397,8 +398,7 @@ The certificate was written by \file{five/make\_certificate.py} from the output 
 \file{five/rule5.c}, with the least winning move as the reply to each move; how it was found
 plays no part in the proof. Independently of the
 certificate, the three programs \file{five/solve5.c}, \file{five/rule5.c} and \file{five/table5.c}, which
-use different methods and share no code apart from the definition of a checksum used to compare
-their results, all find $\gen{5,181,184}$ to be P.
+use different methods and share no code for the game itself, all find $\gen{5,181,184}$ to be P.
 
 \begin{corollary}
 The answer to Guy's question 18 is no: in a P position $\{5,a,b\}$ of the form
@@ -628,8 +628,10 @@ questions single out three lines whose members are of the form $\gen{5,a,b}$.
 
 \section{Data on questions 15, 16, 17 and 19}\label{sec:data}
 
-Nothing in this section is proved. The numbers come from exhaustive computations and are copied
-from the file \file{five/data/counts.md}; \file{five/README.md} says how to reproduce them.
+Nothing in this section is proved. The numbers come from exhaustive computations. The tables are
+copied from the file \file{five/data/counts.md}; the other numbers follow from the lists of
+pairs \file{five/data/pairs\_K420.txt} and \file{five/data/pairs\_K640.txt}.
+\file{five/README.md} says how to reproduce them.
 
 For an integer $K$, the \emph{box} $K$ is the set of positions containing 5 with
 $w_r\le 5K+r$ for all $r$. By Lemma \ref{lem:move} an option of a member of the box is a
@@ -639,8 +641,8 @@ it tries every move of every P position, and for every N position it finds a mov
 position. \file{five/rule5.c} applies Theorem \ref{thm:rule} as in
 Remark \ref{rem:use}. \file{five/table5.c} keeps one bit for each position and goes through
 the positions by increasing genus; every P position marks the positions that can move to it;
-it uses neither lines nor the rule. Apart from the definition of a checksum used to compare
-their results, the three share no code.
+it uses neither lines nor the rule. The three share no code for the game itself; they print their results in
+the same form, with the same checksum, so that they can be compared.
 Table \ref{tab:boxes} gives the sizes. The box $K$ contains
 a position of shape I when $2b\le 5K+4$, of shape II when $2a\le 5K+4$ and $a+b\le 5K+4$, and of
 shape III when $3a\le 5K+4$ and $b\le 5K+4$. Since $b\le\tfrac32a$, $b<3a$ and $b<4a$ in the three

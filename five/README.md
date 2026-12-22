@@ -2,25 +2,32 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed.
 
-This folder holds the proof that {5,181,184} is a P position of Sylver coinage, and the programs and
-lists behind the tables of the [paper](../paper/).
+Sylver coinage is a game invented by John Conway. Two players take turns naming positive integers. A
+number may not be named if it is a sum of numbers already named, repeats allowed. Whoever names 1
+loses. A position is given by the numbers named so far, for example {5,181,184}. A P position is a
+position in which the player to move loses against best play, so the previous player wins. Every
+other position is an N position.
+
+This folder holds the proof that {5,181,184} is a P position, and the programs and lists behind the
+tables of the [paper](../paper/). All commands below are run in this folder, `five/`.
 
 ## Check the main claim
 
     python3 verify.py
 
-You need Python 3.6 or later and nothing else. The check takes about 4 seconds and 15 MB of memory,
-and ends with
+You need Python 3.6 or later (it was run with 3.9 to 3.14) and nothing else. The check takes about 4
+seconds and 15 MB of memory, and ends with
 
     PROVED: {5,181,184} is a P position.
     13853 positions and 1469323 moves checked in 3.6 seconds.
 
-The proof is the file `data/certificate_5_181_184.txt.gz`. It lists 13,853 positions, one per line,
-with a reply to every number that the player to move could name. The last position is {5,181,184}.
-The program works out from the rules which numbers may be named. Then it checks that each reply is
-allowed and leads to the position of an earlier line. So the opponent can answer every move, and in
-the end the player to move has to name 1. The program trusts nothing in the file and uses no
-theorem about the game. Its header describes the file and gives the argument in full.
+The proof is the file `data/certificate_5_181_184.txt.gz`. It lists 13,853 positions, one per line.
+For every number that the player to move could name there, except 1, the line gives a reply: the
+number that the opponent names next. The last position is {5,181,184}. The program works out from the
+rules which numbers may be named. Then it checks that each reply is allowed and leads to the position
+of an earlier line. So the opponent can answer every move, and in the end the player to move has to
+name 1. The program trusts nothing in the file and uses no theorem about the game. Its header
+describes the file and gives the argument in full.
 
 There is a short form of the proof, `data/positions_5_181_184.txt`: the same positions as plain text,
 without the replies. The program then looks for the replies itself, which takes about a minute:
@@ -31,17 +38,13 @@ To see that the check can fail, run `python3 test_verify.py`. It tries 21 altere
 the two files with one number of a position, one reply, the last line or something else changed, and
 the right file with a wrong claim. `verify.py` rejects all of them.
 
-## The words used here
+## More words
 
-Sylver coinage is a game invented by John Conway. Two players take turns naming positive integers. A
-number may not be named if it is a sum of numbers already named, repeats allowed. Whoever names 1
-loses.
+The rest of this page and the programs also use these words.
 
-- A position is given by the numbers named so far, for example {5,181,184}.
 - A gap of a position is a positive integer that is not a sum of its numbers. The gaps are the
   numbers that may be named next.
-- A P position is a position in which the player to move loses against best play, so the previous
-  player wins. Every other position is an N position. A move wins if it leads to a P position.
+- A move wins if it leads to a P position.
 - The least sums of a position that contains 5 are the four numbers w1, w2, w3, w4, where wr is the
   least sum of its numbers that leaves the remainder r on division by 5. Together with 0 they are
   called the Apery set of the position with respect to 5. A number with remainder r is a gap exactly
@@ -64,9 +67,9 @@ the P positions of shape I. The least sums of {5,181,184} are 181, 362, 184 and 
 I with a = 181 and b = 184, and the difference is 3. The answer is no. This is proved, by the
 certificate above.
 
-It is the first counterexample: every P position of shape I with a smaller a or a smaller b has
-difference 1 or 2. This is confirmed by three independent programs, not proved: they
-solved the box K = 160, which holds every such position.
+It is the smallest counterexample: every P position of shape I with a smaller a or a smaller b has
+difference 1 or 2. This is confirmed by three independent programs, not proved: they solved the box
+K = 160, which holds every such position.
 
 The rest of the data concerns questions 15, 16, 17 and 19, which stay open. The paper discusses it.
 
@@ -81,8 +84,8 @@ The rest of the data concerns questions 15, 16, 17 and 19, which stay open. The 
 | `data/boxes.txt` | the size of each box, its number of P positions and a checksum, as each program printed them | the three C programs | one line for each run |
 | `data/counts.md` | the tables of the paper | `python3 tables.py` | given with each table |
 
-A line of the two lists of pairs is a shape, then a, then b. {2,3} and {4,5,11} are left out; no other
-P position {5,a,b} has a number below 5.
+A line of the two lists of pairs is a shape, then a, then b. {2,3} and {4,5,11} are left out; no
+other P position {5,a,b} has a number below 5.
 
 ## Programs
 
@@ -96,9 +99,10 @@ P position {5,a,b} has a number below 5.
 | `test_verify.py` | Tries to fool `verify.py`. |
 | `tables.py` | Prints `data/counts.md`. |
 
-The three C programs were written separately and find the P positions in different ways. All they
-share is the formula of a checksum, which is a sum over all P positions of the box. Runs that print
-the same checksum have, for all practical purposes, found the same P positions.
+The three C programs find the P positions in different ways and share no code for the game itself.
+`solve5.c` and `rule5.c` read the command line and print the result with the same few lines. All
+three print the same checksum, a sum over all P positions of the box. Runs that print the same
+checksum have, for all practical purposes, found the same P positions.
 
 ## Commands
 
@@ -120,7 +124,7 @@ the same checksum have, for all practical purposes, found the same P positions.
 | `./rule5 640` | `data/pairs_K640.txt` | 31 min | 1.3 GB |
 | `./table5 420 4 pairs.txt` | `data/pairs_K420.txt`, as pairs.txt | 1 min | 1.0 GB |
 | `./table5 640 4 pairs.txt` | `data/pairs_K640.txt`, as pairs.txt | 8 min | 4.7 GB |
-| `python3 tables.py` | `data/counts.md` | 1 s | 20 MB |
+| `python3 tables.py` | `data/counts.md` | 1 s | 37 MB |
 
 The times were measured on an 8-core desktop computer (AMD Ryzen 7 5800X) that was busy with other
 work. `table5` used four threads, the other programs one. A program that prints a list prints it on
@@ -139,6 +143,8 @@ with difference 3 is (206,209), with largest least sum 418:
     ./rule5 83 all | python3 make_certificate.py 5 206 209
     python3 verify.py certificate_5_206_209.txt.gz 5 206 209
 
+The first command takes about 2.5 minutes and 210 MB, the second about 10 seconds and 18 MB.
+
 ## Earlier work
 
 - E. R. Berlekamp, J. H. Conway and R. K. Guy, *Winning Ways for Your Mathematical Plays*, chapter
@@ -150,4 +156,5 @@ with difference 3 is (206,209), with largest least sum 418:
   (1976), 634-637. We know the questions from George Sicherman's
   [transcription](https://sicherman.net/sylver/20q.html).
 - George Sicherman's [list of winning moves](https://sicherman.net/sylver/mnlist.html) from the
-  positions {5,n} up to n = 39. Our lists agree with all 28 of these entries.
+  positions {5,n} up to n = 39. All 28 entries agree with our results. The one for n = 11 is
+  {4,5,11}, which the lists leave out.
