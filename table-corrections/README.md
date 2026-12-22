@@ -18,12 +18,11 @@ and ten more can be given one more winning move. No earlier report of these corr
 | table | entries | confirmed exactly as listed | wrong | a winning move is missing | left open here |
 |---|---|---|---|---|---|
 | Very long positions | 82 | 67 | 3 | 10 | 2 |
-| P positions | 264 | 260 | 1 | | 3 |
+| P positions | 264 | 261 | 1 | | 2 |
 
-Nothing speaks against the three P positions left open here. {8,12} is well known but outside the reach of
+Nothing speaks against the two P positions left open here. {8,12} is well known but outside the reach of
 the two programs. For {20,22,24,26,28,36} the check found no odd winning move below 4,000,000 and a reply
-to every even move, but not the repetition that would prove that no winning move comes later. For
-{18,24,30,51,57} the answer hangs on one move, 63, for which no winning reply is known here yet.
+to every even move, but not the repetition that would prove that no winning move comes later.
 [confirmed_entries.md](confirmed_entries.md) says which entries are confirmed and how.
 
 ## The words and the notation
@@ -102,8 +101,8 @@ table, and the rest is arithmetic.
 The last four rows need four P positions that are not in the table and could be added to it:
 {12,16,20,62,66}, {12,16,20,94,98}, {12,20,28,66,74} and {12,38,42,64,68}. `scan.c` finds that they are
 P. With `solve.c` the same was checked move by move: the Quiet End Theorem (below) disposes of all but
-finitely many moves, and for each of the others `solve.c` confirms a winning reply. That took 149 finite
-positions.
+finitely many moves, and each of the others loses, by `solve.c` or because a reply leaves a P position that
+is already known. That took 149 finite positions, listed in [results/moves.txt](results/moves.txt).
 
 Two rows of the table have an even move that is left open here: 90 in {12,16,20,86}, and 86 and 98 in
 {12,16,20,90}. The same holds for 102 in {12,16,20,94}. Everything these rows list is right, and no other
@@ -113,9 +112,10 @@ odd move wins, but the lists may or may not be complete.
 
 - The four wrong entries: two independent programs in this folder, by different methods. Every check is a
   finite computation from the rules.
-- 9357 is the only winning move in {12,16,20,82,90}: for the odd moves `scan.c`. The even moves were also
-  checked with `solve.c`, except that 4 loses to 6 and 8 loses to 86 because {4,6} and {8,12,82,86} are in
-  the table of P positions.
+- 9357 is the only winning move in {12,16,20,82,90}: both programs. `solve.c` finds no other odd winning
+  move up to 9443, and every larger odd number is 9357 plus a sum of even numbers of the position, so it
+  loses to 9357. The even moves are in `results/moves.txt`, except that 4 loses to 6 and 8 loses to 86
+  because {4,6} and {8,12,82,86} are in the table of P positions.
 - 897767 in {8,34,38}, and that no other odd move wins there: one program in this folder, `scan.c`. It is
   far beyond the reach of `solve.c`. Two older programs that are not in this repository also find 897767
   as the least odd winning move.
@@ -162,6 +162,7 @@ runs all the commands behind the corrections again and compares the output with 
 | `./solve 12 16 20 82 90 1193 1199` | 1199 loses | 6,553,699 positions | 1 minute | 0.4 GB |
 | `./solve 12 16 20 82 90 1193 1207` | 1207 loses | 6,570,785 positions | 1 minute | 0.4 GB |
 | `./solve 10 36 62 68 2353` | 2353 wins, 2383 loses | 93,382,497 positions | 12 minutes | 4.7 GB |
+| `./solve -s 9443 12 16 20 82 90` | 9357 is the only odd winning move | 54,758,172 positions | 35 minutes | 5.6 GB |
 | `./scan 1000000 8 34 38` | the whole row | 3,491 pairs | 1 minute | 1 MB |
 | `./scan 100000 10 36 62 68` | the whole row | 88,855 pairs | 25 seconds | 5 MB |
 | `./scan 100000 12 16 20 82 90` | the whole row | 12,521 pairs | 10 seconds | 1 MB |
@@ -174,7 +175,11 @@ runs all the commands behind the corrections again and compares the output with 
   minutes to repeat).
 - `results/ppos.txt`: the same for the 251 positions with g = 2 in the table of P positions (under 2
   hours).
-- `results/threes.txt`: winning replies for positions with g = 3, checked by `solve.c` (a minute).
+- `results/threes.txt`: winning replies for the 12 positions with g = 3, checked by `solve.c` (a minute).
+- `results/long.txt`: two larger runs of `solve.c`: the odd winning moves of {12,16,20,82,90} (35 minutes, 5.6
+  GB of memory), and the reply 121 to 63 in {18,24,30,51,57} (4 minutes, 4.2 GB).
+- `results/moves.txt`: move by move checks with `solve.c` for the four P positions that are not in the table
+  and for the even moves of {12,16,20,82,90} (15 minutes).
 - `recheck.sh`: repeats the commands in any of these files and compares.
 - `confirmed_entries.md`: which entries are confirmed.
 

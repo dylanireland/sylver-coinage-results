@@ -1,0 +1,7 @@
+# The odd winning moves of {12,16,20,82,90} from the rules alone. Every odd number above 9443 loses to 9357: it is
+# 9357 plus an even number above 86, and 86 is the greatest even gap.
+$ ./solve -s 9443 12 16 20 82 90
+{12,16,20,82,90}: odd winning moves up to 9443: 9357
+# 63 in {18,24,30,51,57} loses to 121
+$ ./solve 18 24 30 51 57 63 121
+{18,24,30,51,57,63,121} is P: none of the 149 gaps other than 1 wins

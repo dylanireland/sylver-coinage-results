@@ -41,15 +41,13 @@ to each even move.
   [Sylver Coinage Positions with g=2](https://sicherman.net/sylver/Sylver_Coinage_positions_with_g=2.pdf),
   2021, section 2). The program finds the same for n = 10, 18, 26, 34, 42 and 50.
 
-### g = 3: 12 positions, 10 of them confirmed
+### g = 3: 12 positions, 11 of them confirmed
 
 - These are {6,9}, {12,15,18}, {12,18,21}, {18,24,27}, {18,24,33}, {18,24,27,30,33}, {18,24,30,33,39},
-  {18,24,30,45,51}, {21,30,33,39,45,48} and {24,27,30,33,36,39,42}. All of them are short, so the Quiet
-  End Theorem leaves finitely many moves. For each of these moves `solve.c` confirms a winning reply.
-  [results/threes.txt](results/threes.txt) lists them.
-- {18,24,30,51,57} is not settled. Every other move loses, but no winning reply to 63 has been found yet.
-  None of the replies divisible by 3 wins. If there is a winning reply it is prime to 3, and the search
-  for one is not finished.
+  {18,24,30,45,51}, {18,24,30,51,57}, {21,30,33,39,45,48} and {24,27,30,33,36,39,42}. All of them are
+  short, so the Quiet End Theorem leaves finitely many moves. For each of these moves `solve.c` confirms a
+  winning reply. [results/threes.txt](results/threes.txt) lists them. The hardest move is 63 in
+  {18,24,30,51,57}: its least winning reply is 121 ([results/long.txt](results/long.txt)).
 - {18,24,39} is not a P position. By the same method 10 is its only winning move, so in the notation of
   the tables it is `{18,24,39} [10]`. See [README.md](README.md).
 
